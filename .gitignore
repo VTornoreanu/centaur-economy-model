@@ -1,0 +1,60 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# LaTeX / Pandoc intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Keep: paper/*.pdf (compiled deliverables), metrics.json, figures/*.png
+
+# OS
+Thumbs.db
+
+# Private strategic / operational documents (not for public repo)
+paper/mihai-conversation-script.md
+paper/mihai-conversation-script.pdf
+paper/mihai-recruitment-brief.md
+paper/mihai-recruitment-brief.pdf
+paper/plan-strategic-ro.md
+paper/plan-strategic-ro.pdf
+paper/ssrn-form-fields.txt
+paper/ssrn-upload-guide.md
+paper/ssrn-upload-guide.pdf
+paper/ssrn-upload-guide-en.md
+paper/ssrn-upload-guide-en.pdf
+paper/ssrn-v2-cover.md
+paper/ssrn-v2-cover.pdf
+paper/ssrn-v2.pdf
+paper/uvt-author-agreement-ro.md

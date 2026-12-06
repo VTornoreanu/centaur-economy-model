@@ -1,0 +1,74 @@
+---
+title: "Baseline Snapshot — Auto-Generated"
+subtitle: "Rendered from metrics.json via render_docs.py"
+date: "{{ generated_at }}"
+---
+
+# Baseline numerical snapshot (auto-rendered — DO NOT EDIT MANUALLY)
+
+This document is rendered from `metrics.json`. All numbers below are guaranteed consistent with the current `model_v2.py` state. Regenerate via `bash scripts/build_all.sh`.
+
+## Thresholds (unified open-economy, US baseline)
+
+| Quantity | Value |
+|---|---:|
+| $\gamma_{Y,N}$ (net output threshold) | {{ thresholds.gamma_Y_net }} |
+| $\gamma_{Y,G}$ (gross output threshold) | {{ thresholds.gamma_Y_gross }} |
+| $\gamma_C$ (consumption threshold) | {{ thresholds.gamma_C }} |
+| Paradox width | {{ thresholds.paradox_width }} |
+| $\omega_L^*$ (critical labor-flow) | {{ thresholds.omega_L_star }} |
+| $\partial \gamma_C / \partial p_{AI}$ | {{ thresholds.dgamma_C_dp_AI }} |
+| Regime at $\gamma=1$ | {{ thresholds.regime }} |
+| Wage-led? | {{ thresholds.wage_led }} |
+
+## Pre-shock equilibrium
+
+| Quantity | Value |
+|---|---:|
+| $Y_0$ | {{ primitives.Y_0 }} |
+| $y^*(0)$ | {{ pre_shock_equilibrium.y_star_0 }} |
+| Match $y^*(0) = Y_0$? | {{ pre_shock_equilibrium.y_star_0_equals_Y_0 }} |
+| $C^*(0)/Y_0$ realized | {{ pre_shock_equilibrium.C_to_Y_realized }} |
+| $C^*(0)/Y_0$ target | {{ macro_autocalibrated.C_to_Y_target }} |
+
+## Post-shock BM equilibrium (US, $\alpha = {{ shock_baseline.alpha }}$)
+
+| Quantity | Value |
+|---|---:|
+| $y^*(\alpha)$ | {{ post_shock_BM_equilibrium.y_star }} |
+| $u$ (capacity utilization) | {{ post_shock_BM_equilibrium.u_capacity_utilization }} |
+| $W^*$ | {{ post_shock_BM_equilibrium.W_star }} |
+| $\Pi^*$ | {{ post_shock_BM_equilibrium.Pi_star }} |
+| $C^*$ | {{ post_shock_BM_equilibrium.C_star }} |
+| $I^*$ | {{ post_shock_BM_equilibrium.I_star }} |
+| Identity $y^* = W^* + \Pi^*$ residual | {{ post_shock_BM_equilibrium.identity_y_W_Pi }} |
+| Identity $y^* = C^* + I^*$ residual | {{ post_shock_BM_equilibrium.identity_y_C_I }} |
+
+## Monte Carlo at $\gamma = 1$
+
+### Short-run transition
+- P(paradox) = {{ monte_carlo_gamma_1.short_run_transition.p_paradox }}
+- P(joint contraction) = {{ monte_carlo_gamma_1.short_run_transition.p_joint_contraction }}
+- P(joint expansion) = {{ monte_carlo_gamma_1.short_run_transition.p_joint_expansion }}
+
+### Long-run adjustment
+- P(paradox) = {{ monte_carlo_gamma_1.long_run_adjustment.p_paradox }}
+- P(joint contraction) = {{ monte_carlo_gamma_1.long_run_adjustment.p_joint_contraction }}
+- P(joint expansion) = {{ monte_carlo_gamma_1.long_run_adjustment.p_joint_expansion }}
+
+## Empirical bridge (Week 3 Day 1 + Week 4 Day 1 two-channel rewrite)
+
+**Realization scalings:** $\psi$ optimistic = {{ empirical_bridge_week3_day1.realization_scalings.optimistic_psi }}, central = {{ empirical_bridge_week3_day1.realization_scalings.central_psi }}, pessimistic = {{ empirical_bridge_week3_day1.realization_scalings.pessimistic_psi }}
+
+**Channel A (replacement):** γ = q · 1.0 (quality-adjusted, requires separate field evidence).
+**Channel B (augmentation, fixed-output):** γ_equiv ≡ 1.0 for every S > 1; empirical studies change α (headcount consolidation), not γ.
+
+| Study | $t$ | $S_{\max} = 1/(1-t)$ | α_opt (B) | α_central (B) | γ_A (q=0.9) |
+|---|---:|---:|---:|---:|---:|
+{%- for row in empirical_bridge_week3_day1.rows %}
+| {{ row.study }} | {{ row.t_empirical }} | {{ row.speedup_S_max }} | {{ row.alpha_implied_optimistic }} | {{ row.alpha_implied_central }} | {{ row.gamma_replacement_q90 }} |
+{%- endfor %}
+
+---
+
+*Auto-rendered by `src/render_docs.py`. Schema version: {{ schema_version }}.*

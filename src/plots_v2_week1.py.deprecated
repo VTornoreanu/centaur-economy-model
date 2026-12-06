@@ -1,0 +1,311 @@
+"""
+Figures for AI-Consumption Threshold Model v2.
+
+Generates:
+- Figure 1: 3-regime phase diagram in (β, γ) space with paradox zone shaded
+- Figure 2: ω_L comparative statics — how AI-labor-flow collapses the paradox window
+- Figure 3: Policy counterfactuals bar chart (γ_C reduction per policy)
+- Figure 4: Bhaduri-Marglin equilibrium Y*(α) under wage-led vs profit-led regimes
+- Figure 5: Monte Carlo uncertainty bands on paradox zone
+
+Usage: python src/plots_v2.py
+Outputs: figures/fig1_phase_diagram.png, etc.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import model_v2 as mv  # noqa: E402
+
+plt.rcParams.update({
+    "figure.dpi": 150,
+    "savefig.dpi": 300,
+    "font.size": 10,
+    "axes.titlesize": 12,
+    "axes.labelsize": 11,
+    "legend.fontsize": 9,
+    "font.family": "DejaVu Sans",
+})
+
+FIG_DIR = Path(__file__).resolve().parents[1] / "figures"
+FIG_DIR.mkdir(exist_ok=True)
+
+
+# ============================================================================
+# Figure 1 — 3-regime phase diagram
+# ============================================================================
+
+
+def fig1_phase_diagram(save: bool = True):
+    prim, shock_base, _ = mv.baseline()
+    betas = np.linspace(0.0, 0.99, 500)
+    gY = 1.0 - betas
+    gC = []
+    for b in betas:
+        s = mv.AIShock(alpha=shock_base.alpha, beta=b, gamma=shock_base.gamma,
+                       p_AI=shock_base.p_AI, omega_L=shock_base.omega_L)
+        gC.append(mv.gamma_C(prim, s))
+    gC = np.asarray(gC)
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+    gamma_max = 6.0
+    ax.fill_between(betas, 0, gY, color="#D62728", alpha=0.25, label="Joint contraction")
+    ax.fill_between(betas, gY, gC, color="#FF7F0E", alpha=0.35, label="Paradox zone")
+    ax.fill_between(betas, gC, gamma_max, color="#2CA02C", alpha=0.25,
+                    label="Joint expansion")
+    ax.plot(betas, gY, color="#D62728", lw=2, label=r"$\gamma_Y = 1 - \beta$")
+    ax.plot(betas, gC, color="#1F77B4", lw=2,
+            label=r"$\gamma_C = (1-\beta)\frac{c_\ell}{c_k} - \omega_L p_{AI}(\frac{c_\ell}{c_k}-1)$")
+
+    ax.axvline(shock_base.beta, color="k", ls=":", lw=1, alpha=0.6)
+    ax.annotate(
+        f"Baseline β={shock_base.beta}\nγ_Y={mv.gamma_Y(shock_base):.2f}\n"
+        f"γ_C={mv.gamma_C(prim, shock_base):.2f}",
+        xy=(shock_base.beta, shock_base.gamma),
+        xytext=(shock_base.beta + 0.1, 3.5),
+        fontsize=10,
+        arrowprops=dict(arrowstyle="->", color="k", alpha=0.7),
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="k", alpha=0.85),
+    )
+    ax.plot(shock_base.beta, shock_base.gamma, "k*", markersize=16,
+            label=r"Baseline $(\beta, \gamma)$")
+
+    ax.set_xlabel(r"Reinstatement rate $\beta$")
+    ax.set_ylabel(r"AI output premium $\gamma$ (wage units)")
+    ax.set_title(
+        "Three regimes in $(\\beta,\\gamma)$ space — "
+        f"$c_\\ell/c_k$={prim.c_ell/prim.c_k:.2f}, "
+        f"$p_{{AI}}$={shock_base.p_AI}, $\\omega_L$={shock_base.omega_L}"
+    )
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, gamma_max)
+    ax.legend(loc="upper right")
+    ax.grid(alpha=0.3)
+
+    plt.tight_layout()
+    if save:
+        path = FIG_DIR / "fig1_phase_diagram.png"
+        plt.savefig(path)
+        print(f"Saved {path}")
+    return fig
+
+
+# ============================================================================
+# Figure 2 — ω_L comparative statics
+# ============================================================================
+
+
+def fig2_omega_L_comparative_statics(save: bool = True):
+    prim, shock_base, _ = mv.baseline()
+    betas = np.linspace(0.0, 0.99, 400)
+    omega_L_values = [0.0, 0.2, 0.4, 0.6, 1.0]
+    colors = plt.cm.viridis(np.linspace(0.1, 0.85, len(omega_L_values)))
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+    gY = 1.0 - betas
+    ax.plot(betas, gY, "k-", lw=2.5, label=r"$\gamma_Y = 1 - \beta$ (output threshold)")
+
+    for wL, c in zip(omega_L_values, colors):
+        gC = []
+        for b in betas:
+            s = mv.AIShock(alpha=shock_base.alpha, beta=b, gamma=shock_base.gamma,
+                           p_AI=shock_base.p_AI, omega_L=wL)
+            gC.append(mv.gamma_C(prim, s))
+        ax.plot(betas, np.asarray(gC), color=c, lw=1.8,
+                label=f"$\\gamma_C$ ($\\omega_L$={wL})")
+
+    ax.set_xlabel(r"Reinstatement rate $\beta$")
+    ax.set_ylabel(r"Threshold $\gamma$")
+    ax.set_title(
+        "AI-labor-flow $\\omega_L$ shrinks the paradox window\n"
+        f"$p_{{AI}}$={shock_base.p_AI}, $c_\\ell$={prim.c_ell}, $c_k$={prim.c_k}"
+    )
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 6)
+    ax.legend(loc="upper right", ncol=2)
+    ax.grid(alpha=0.3)
+
+    plt.tight_layout()
+    if save:
+        path = FIG_DIR / "fig2_omega_L_sensitivity.png"
+        plt.savefig(path)
+        print(f"Saved {path}")
+    return fig
+
+
+# ============================================================================
+# Figure 3 — Policy counterfactuals
+# ============================================================================
+
+
+def fig3_policy_counterfactuals(save: bool = True):
+    prim, shock, _ = mv.baseline()
+    g_base = mv.gamma_C(prim, shock)
+
+    policies = [
+        ("Baseline\n(no policy)", g_base),
+        ("UBI\n(τ_k=0.15)", mv.gamma_C_UBI(prim, shock, 0.15)),
+        ("Automation tax\n(τ_AI=0.30)", mv.gamma_C_auto_tax(prim, shock, 0.30)),
+        ("Reinstatement\n(Δβ=+0.30)", mv.gamma_C_reinstatement(prim, shock, 0.30)),
+        ("CHIPS Act\n(ω_L: 0.20→0.35)", mv.gamma_C_chips_act(prim, shock, 0.35)),
+    ]
+    names, gCs = zip(*policies)
+    gY = mv.gamma_Y(shock)
+
+    fig, ax = plt.subplots(figsize=(10, 6))
+    colors = ["#808080", "#1F77B4", "#2CA02C", "#D62728", "#FF7F0E"]
+    bars = ax.bar(names, gCs, color=colors, edgecolor="k", linewidth=1.0)
+    for bar, v in zip(bars, gCs):
+        reduction = (v - g_base) / g_base * 100
+        label = f"γ_C={v:.2f}" if reduction == 0 else f"γ_C={v:.2f}\n({reduction:+.1f}%)"
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.08, label,
+                ha="center", fontsize=9)
+
+    ax.axhline(gY, color="#D62728", linestyle="--", lw=2, label=f"γ_Y = {gY:.2f}")
+    ax.set_ylabel(r"Consumption threshold $\gamma_C$")
+    ax.set_title("Policy counterfactuals: γ_C reduction per instrument\n"
+                 f"(baseline γ_C = {g_base:.2f}; paradox zone shrinks as γ_C → γ_Y)")
+    ax.set_ylim(0, max(gCs) * 1.25)
+    ax.legend(loc="upper right")
+    ax.grid(axis="y", alpha=0.3)
+
+    plt.tight_layout()
+    if save:
+        path = FIG_DIR / "fig3_policy_counterfactuals.png"
+        plt.savefig(path)
+        print(f"Saved {path}")
+    return fig
+
+
+# ============================================================================
+# Figure 4 — Bhaduri-Marglin: Y*(α) under wage-led vs profit-led
+# ============================================================================
+
+
+def fig4_bhaduri_marglin(save: bool = True):
+    prim, shock_base, _ = mv.baseline()
+    alphas = np.linspace(0.0, 0.6, 50)
+
+    wage_led_macro = mv.MacroClosure(I_0=0.10, i_u=0.10, i_pi=0.10)
+    profit_led_macro = mv.MacroClosure(I_0=0.10, i_u=0.10, i_pi=0.60)
+
+    def Y_eq_series(macro):
+        out = []
+        for a in alphas:
+            s = mv.AIShock(alpha=a, beta=shock_base.beta, gamma=shock_base.gamma,
+                           p_AI=shock_base.p_AI, omega_L=shock_base.omega_L)
+            out.append(mv.equilibrium_output(prim, s, macro))
+        return np.asarray(out)
+
+    def C_series():
+        out = []
+        for a in alphas:
+            s = mv.AIShock(alpha=a, beta=shock_base.beta, gamma=shock_base.gamma,
+                           p_AI=shock_base.p_AI, omega_L=shock_base.omega_L)
+            out.append(mv.consumption(prim, s))
+        return np.asarray(out)
+
+    Y_wage = Y_eq_series(wage_led_macro)
+    Y_profit = Y_eq_series(profit_led_macro)
+    C = C_series()
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5), sharey=False)
+
+    ax1.plot(alphas, Y_wage, "b-", lw=2, label=r"$Y^*$ wage-led ($i_\pi=0.10$)")
+    ax1.plot(alphas, Y_profit, "r-", lw=2, label=r"$Y^*$ profit-led ($i_\pi=0.60$)")
+    ax1.axhline(Y_wage[0], color="b", ls=":", alpha=0.5)
+    ax1.axhline(Y_profit[0], color="r", ls=":", alpha=0.5)
+    ax1.set_xlabel(r"AI displacement $\alpha$")
+    ax1.set_ylabel(r"Equilibrium output $Y^*(\alpha)$")
+    ax1.set_title(f"Bhaduri-Marglin equilibrium output\n(γ={shock_base.gamma}, β={shock_base.beta})")
+    ax1.legend()
+    ax1.grid(alpha=0.3)
+
+    ax2.plot(alphas, C, "g-", lw=2, label="Consumption C(α)")
+    ax2.axhline(C[0], color="g", ls=":", alpha=0.5, label="C_0 (pre-shock)")
+    ax2.set_xlabel(r"AI displacement $\alpha$")
+    ax2.set_ylabel("Aggregate consumption C(α)")
+    ax2.set_title(f"Consumption falls in paradox zone (γ={shock_base.gamma} < γ_C={mv.gamma_C(prim, shock_base):.2f})")
+    ax2.legend()
+    ax2.grid(alpha=0.3)
+
+    plt.tight_layout()
+    if save:
+        path = FIG_DIR / "fig4_bhaduri_marglin.png"
+        plt.savefig(path)
+        print(f"Saved {path}")
+    return fig
+
+
+# ============================================================================
+# Figure 5 — Monte Carlo uncertainty bands on γ_C
+# ============================================================================
+
+
+def fig5_monte_carlo_bands(save: bool = True):
+    ranges = mv.ParameterRanges()
+    gammas = np.linspace(0.0, 6.0, 80)
+    p_contract, p_paradox, p_expand = [], [], []
+    for g in gammas:
+        r = mv.monte_carlo_paradox_probability(gamma_fixed=float(g), ranges=ranges,
+                                                n_samples=5000, seed=42)
+        p_contract.append(r["p_joint_contraction"])
+        p_paradox.append(r["p_paradox"])
+        p_expand.append(r["p_joint_expansion"])
+
+    p_contract = np.asarray(p_contract)
+    p_paradox = np.asarray(p_paradox)
+    p_expand = np.asarray(p_expand)
+
+    fig, ax = plt.subplots(figsize=(9, 6))
+    ax.fill_between(gammas, 0, p_contract, color="#D62728", alpha=0.75,
+                    label="P(joint contraction)")
+    ax.fill_between(gammas, p_contract, p_contract + p_paradox, color="#FF7F0E", alpha=0.75,
+                    label="P(paradox zone)")
+    ax.fill_between(gammas, p_contract + p_paradox, 1.0, color="#2CA02C", alpha=0.75,
+                    label="P(joint expansion)")
+
+    prim, shock_base, _ = mv.baseline()
+    ax.axvline(mv.gamma_Y(shock_base), color="k", ls="--", lw=1,
+               label=f"Baseline γ_Y = {mv.gamma_Y(shock_base):.2f}")
+    ax.axvline(mv.gamma_C(prim, shock_base), color="k", ls=":", lw=1,
+               label=f"Baseline γ_C = {mv.gamma_C(prim, shock_base):.2f}")
+
+    ax.set_xlabel(r"AI output premium $\gamma$")
+    ax.set_ylabel("Regime probability (joint uniform MC, n=5000)")
+    ax.set_title("Monte Carlo regime probability as function of γ\n"
+                 f"sampling over c_ℓ∈{ranges.c_ell}, c_k∈{ranges.c_k}, "
+                 f"β∈{ranges.beta}, p_AI∈{ranges.p_AI}, ω_L∈{ranges.omega_L}")
+    ax.set_xlim(0, 6)
+    ax.set_ylim(0, 1)
+    ax.legend(loc="center right", fontsize=8)
+    ax.grid(alpha=0.3)
+
+    plt.tight_layout()
+    if save:
+        path = FIG_DIR / "fig5_monte_carlo_bands.png"
+        plt.savefig(path)
+        print(f"Saved {path}")
+    return fig
+
+
+# ============================================================================
+# Main
+# ============================================================================
+
+
+if __name__ == "__main__":
+    print("Generating v2 figures...")
+    fig1_phase_diagram()
+    fig2_omega_L_comparative_statics()
+    fig3_policy_counterfactuals()
+    fig4_bhaduri_marglin()
+    fig5_monte_carlo_bands()
+    print(f"All figures saved to {FIG_DIR}")

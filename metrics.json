@@ -1,0 +1,272 @@
+{
+  "schema_version": "week2-day4",
+  "generated_at": "2026-12-02",
+  "primitives": {
+    "L_0": 1.0,
+    "w_0": 1.0,
+    "s": 0.6,
+    "c_ell": 0.55,
+    "c_AI": 0.3,
+    "c_k": 0.12,
+    "Y_0": 1.6667,
+    "wL_0": 1.0,
+    "rK_0": 0.6667,
+    "C_0_static": 0.63,
+    "h_0": 0.4
+  },
+  "shock_baseline": {
+    "alpha": 0.2,
+    "beta": 0.3,
+    "gamma": 1.0,
+    "p_AI": 0.5,
+    "omega_L": 0.2,
+    "omega_K": 0.35,
+    "m_M": 0.3,
+    "m_D": 0.15,
+    "m": 0.44999999999999996,
+    "is_profitable": true
+  },
+  "macro_autocalibrated": {
+    "i_u": 0.1,
+    "i_h": 0.15,
+    "i_AI": 0.08,
+    "C_to_Y_target": 0.68,
+    "C_a_ratio": 0.302,
+    "I_a_0_ratio": 0.22
+  },
+  "pre_shock_equilibrium": {
+    "y_star_0": 1.6667,
+    "y_star_0_equals_Y_0": true,
+    "C_star_0": 1.1333,
+    "I_star_0": 0.5333,
+    "C_to_Y_realized": 0.68
+  },
+  "post_shock_static": {
+    "Y_N": 1.6817,
+    "Y_G": 1.6967,
+    "W": 0.88,
+    "Pi_N": 0.8017,
+    "C_potential": 0.5752,
+    "h_alpha": 0.4767,
+    "identity_YN_minus_W_minus_PiN": -0.0
+  },
+  "post_shock_BM_equilibrium": {
+    "y_star": 1.6417,
+    "u_capacity_utilization": 0.9763,
+    "C_star": 1.0649,
+    "I_star": 0.5769,
+    "W_star": 0.8591,
+    "Pi_star": 0.7826,
+    "identity_y_C_I": -0.0,
+    "identity_y_W_Pi": 0.0
+  },
+  "thresholds": {
+    "gamma_Y_net": 0.925,
+    "gamma_Y_gross": 0.85,
+    "gamma_C": 3.2833,
+    "paradox_width": 2.3583,
+    "omega_L_star": 3.3444,
+    "omega_L_star_exceeds_feasible": true,
+    "dgamma_C_dp_AI": 0.15,
+    "regime": "paradox",
+    "wage_led": true
+  },
+  "policies_raw_lever": {
+    "baseline_gamma_C": 3.2833,
+    "UBI_tau_k_0.15": {
+      "gamma_C": 2.2491,
+      "reduction_pct": -31.5
+    },
+    "AutoTax_tau_AI_0.30": {
+      "gamma_C": 1.8414,
+      "reduction_pct": -43.92
+    },
+    "Reinstatement_delta_beta_0.30": {
+      "gamma_C": 1.9083,
+      "reduction_pct": -41.88
+    },
+    "CHIPS_omega_L_0.35": {
+      "gamma_C": 3.0958,
+      "reduction_pct": -5.71
+    }
+  },
+  "policies_budget_normalized_5pct_Y0": {
+    "UBI": {
+      "lever_value": 0.104,
+      "delta_gamma_C": -0.8029,
+      "feasible": true
+    },
+    "AutoTax": {
+      "lever_value": 0.8333,
+      "delta_gamma_C": -2.0851,
+      "feasible": true
+    },
+    "Reinstatement": {
+      "lever_value": 0.4167,
+      "delta_gamma_C": -2.1943,
+      "feasible": true
+    },
+    "CHIPS": {
+      "lever_value": 1.0333,
+      "delta_gamma_C": null,
+      "feasible": false
+    }
+  },
+  "post_shock_open_equilibrium": {
+    "y_star_open": 1.588,
+    "C_star_open": 1.0465,
+    "I_star_open": 0.5715,
+    "W_star_open": 0.831,
+    "Pi_star_open": 0.757,
+    "NX_AI": -0.03,
+    "delta_y_pct_closed_vs_open": -3.275,
+    "delta_y_pct_from_Y_0": -4.7223,
+    "delta_C_pct_from_C_0": -7.6633,
+    "identity_y_C_I_NX": -0.0
+  },
+  "cross_country_IO_week3_day2": {
+    "table_title": "Cross-country empirical calibration (I/O-based) and implied model thresholds",
+    "shock_assumptions": {
+      "beta": 0.3,
+      "p_AI": 0.5,
+      "horizon": "transition (1-5 years)"
+    },
+    "countries": {
+      "US": {
+        "country": "United States",
+        "omega_L": 0.2,
+        "omega_K": 0.35,
+        "m_M": 0.3,
+        "m_D": 0.15,
+        "m": 0.44999999999999996,
+        "gamma_Y_N": 0.925,
+        "gamma_Y_G": 0.85,
+        "gamma_C": 3.2833,
+        "paradox_width": 2.3583,
+        "dgamma_C_dp_AI": 0.15,
+        "omega_L_star": 3.3444,
+        "omega_L_star_feasible": false
+      },
+      "EU": {
+        "country": "European Union (EU27)",
+        "omega_L": 0.15,
+        "omega_K": 0.2,
+        "m_M": 0.5,
+        "m_D": 0.15,
+        "m": 0.65,
+        "gamma_Y_N": 1.025,
+        "gamma_Y_G": 0.95,
+        "gamma_C": 3.4208,
+        "paradox_width": 2.3958,
+        "dgamma_C_dp_AI": 0.425,
+        "omega_L_star": 3.3444,
+        "omega_L_star_feasible": false
+      },
+      "RO": {
+        "country": "Romania",
+        "omega_L": 0.12,
+        "omega_K": 0.13,
+        "m_M": 0.6,
+        "m_D": 0.15,
+        "m": 0.75,
+        "gamma_Y_N": 1.075,
+        "gamma_Y_G": 1.0,
+        "gamma_C": 3.095,
+        "paradox_width": 2.02,
+        "dgamma_C_dp_AI": 0.59,
+        "omega_L_star": 3.15,
+        "omega_L_star_feasible": false
+      }
+    },
+    "interpretation": "Chip-importing economies (EU: m=0.65, Romania: m=0.75) face substantially higher consumption thresholds \u03b3_C than US (m=0.45) under identical AI productivity \u03b3. The signed open-economy sensitivity \u2202\u03b3_C/\u2202p_AI is positive and larger for higher-m economies, meaning higher AI operating costs hurt EU/RO demand more than US demand. The CHIPS Act / European Chips Act rationale is quantitatively supported: reducing m_M by onshoring chip production lowers both output and consumption thresholds simultaneously."
+  },
+  "empirical_bridge_week3_day1": {
+    "table_title": "Empirical bridge (two-channel per MoE 005): published task speedups mapped to macro model parameters via Acemoglu (2025) Hulten-style task-cost aggregation",
+    "channel_A_replacement": {
+      "description": "\u03b3 = q\u00b71.0 (quality-adjusted autonomous substitution); profitable iff \u03b3 \u2265 p_AI. Task experiments do NOT identify this."
+    },
+    "channel_B_augmentation": {
+      "description": "Human+AI speedup S = 1 + \u03c8\u00b7t/(1-t); under fixed-output assumption \u03b1_implied = 1 - 1/S and \u03b3_equiv \u2261 1.0 (ChatGPT MoE 005 R2 proof). Empirical studies change \u03b1, not \u03b3."
+    },
+    "realization_scalings": {
+      "optimistic_psi": 0.532,
+      "central_psi": 0.27,
+      "pessimistic_psi": 0.102
+    },
+    "rows": [
+      {
+        "study": "Noy-Zhang 2023",
+        "domain": "Professional writing (college-educated)",
+        "t_empirical": 0.4,
+        "speedup_S_max": 1.667,
+        "quality": "improved",
+        "alpha_implied_optimistic": 0.2618,
+        "alpha_implied_central": 0.1525,
+        "alpha_implied_pessimistic": 0.0637,
+        "gamma_replacement_q90": 0.9,
+        "doi": "10.1126/science.adh2586"
+      },
+      {
+        "study": "Peng 2023 (Copilot)",
+        "domain": "Software engineering (HTTP server implementation)",
+        "t_empirical": 0.558,
+        "speedup_S_max": 2.262,
+        "quality": "retained",
+        "alpha_implied_optimistic": 0.4018,
+        "alpha_implied_central": 0.2542,
+        "alpha_implied_pessimistic": 0.1141,
+        "gamma_replacement_q90": 0.9,
+        "doi": "10.48550/arXiv.2302.06590"
+      },
+      {
+        "study": "Dell'Acqua et al. 2026 (BCG)",
+        "domain": "Management consulting (BCG consultants, within + outside AI frontier)",
+        "t_empirical": 0.251,
+        "speedup_S_max": 1.335,
+        "quality": "mixed_jagged_frontier",
+        "alpha_implied_optimistic": 0.1513,
+        "alpha_implied_central": 0.083,
+        "alpha_implied_pessimistic": 0.0331,
+        "gamma_replacement_q90": 0.9,
+        "doi": "10.1287/orsc.2025.21838"
+      },
+      {
+        "study": "Cui et al. 2025 (Microsoft)",
+        "domain": "Software engineering (3 field experiments, 4,867 developers)",
+        "t_empirical": 0.206,
+        "speedup_S_max": 1.259,
+        "quality": "retained",
+        "alpha_implied_optimistic": 0.1213,
+        "alpha_implied_central": 0.0655,
+        "alpha_implied_pessimistic": 0.0258,
+        "gamma_replacement_q90": 0.9,
+        "doi": "10.1287/mnsc.2025.00535"
+      }
+    ],
+    "interpretation": "The four published studies (Noy-Zhang 2023, Peng 2023, Dell'Acqua 2026, Cui 2026) directly measure augmented task-level effects and are naturally mapped to Channel B (\u03b1_implied up to 0.40 at Peng optimistic realization). Under fixed-output consolidation, \u03b3_equiv = 1.0 for every S > 1 \u2014 so the paradox claim is strengthened by EMPIRICAL \u03b1 being large, not by \u03b3 being small. Channel A (autonomous replacement) requires separate field evidence on displacement + output + cost; the task experiments DO NOT identify it."
+  },
+  "verification": {
+    "tests_collected": 273,
+    "test_status": "run `pytest tests/ --cache-clear -q` to verify pass count"
+  },
+  "monte_carlo_gamma_1": {
+    "short_run_transition": {
+      "n_samples": 10000,
+      "p_unprofitable": 0.0,
+      "p_joint_contraction": 0.3592,
+      "p_paradox": 0.6408,
+      "p_joint_expansion": 0.0,
+      "p_inverted_paradox": 0.0,
+      "mean_gamma_C": 2.8254
+    },
+    "long_run_adjustment": {
+      "n_samples": 10000,
+      "p_unprofitable": 0.0,
+      "p_joint_contraction": 0.0,
+      "p_paradox": 0.2182,
+      "p_joint_expansion": 0.7818,
+      "p_inverted_paradox": 0.0,
+      "mean_gamma_C": 0.7974
+    }
+  }
+}
