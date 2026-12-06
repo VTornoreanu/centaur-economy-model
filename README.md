@@ -1,129 +1,99 @@
-# AI-Consumption Threshold Model — v2
+# The Centaur Economy — Open-Economy Framework (v2.0)
 
-Companion formal model to SSRN 6631838 "The AI Productivity Paradox: When Efficiency Kills Demand".
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908407.svg)](https://doi.org/10.5281/zenodo.24908407)
+[![SSRN](https://img.shields.io/badge/SSRN-6631838-brightgreen)](https://ssrn.com/abstract=6631838)
+[![CI](https://github.com/VTornoreanu/centaur-economy-model/actions/workflows/ci.yml/badge.svg)](https://github.com/VTornoreanu/centaur-economy-model/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
+[![Docs: CC BY-NC-ND 4.0](https://img.shields.io/badge/Docs-CC%20BY--NC--ND%204.0-orange)](LICENSE-CONTENT.md)
 
-**Status:** Week 1 of 6-week rewrite (started 2026-12-01).
-**Target journal:** *Review of Keynesian Economics* (ROKE).
-**Pre-review verdict (v1.0):** UNSOUND. v2 implements the full MoE rewrite plan.
+Formal Post-Keynesian open-economy framework for **The AI Productivity Paradox**. Companion code and materials to SSRN 6631838 v2.0 (December 2026).
 
-## Architecture
+- **Paper (SSRN):** [10.2139/ssrn.6631838](https://ssrn.com/abstract=6631838)
+- **Software DOI (v2.0.0):** [10.5281/zenodo.24908407](https://doi.org/10.5281/zenodo.24908407)
+- **Concept DOI (always-latest):** [10.5281/zenodo.24908406](https://doi.org/10.5281/zenodo.24908406)
+- **Book:** *The Centaur Economy: When AI Efficiency Kills Its Own Demand* (AAD Intelligence Publishing, 2026)
 
-v2 fixes five fatal flaws flagged by the 002-academic-review-formal MoE session (Dec 2026):
+## What this repo contains
 
-| v1.0 flaw | v2 fix |
-|---|---|
-| Dimensional confusion (γ in wage vs worker-output units) | **Fix B**: γ strictly in wage units, no confusion. All dollar quantities scale with w_0. |
-| Output destruction unnoted | **Two thresholds reported**: γ_Y (output) and γ_C (consumption). |
-| UBI policy sign-flipped | Corrected: $\tilde c_k = c_k + \tau_k(c_\ell - c_k)$. |
-| No macro closure | **Bhaduri–Marglin** $Y = C + I$ closure added. |
-| 5-dot empirical overlay invalid | Dropped (Acemoglu-Hulten bridge in Week 3). |
+A reproducible pipeline that derives a two-threshold open-economy accounting identity for the AI productivity paradox, calibrates it for three economies (US, EU27, Romania), and generates the manuscript, figures, and audit materials from a single source of truth (`metrics.json`).
 
-**Novel contribution:** $\omega_L$ (AI-cost labor-flow fraction) splits $p_{AI}$ between labor and AI vendor capital. Generates the industrial-policy lever (CHIPS Act, onshoring) as a substitute for direct reinstatement subsidies.
+- Propositions 1–4 with formal proofs (Appendix A)
+- Fix A / Fix B production-primitive nesting (Appendix B)
+- Open-economy Bhaduri–Marglin closure (closed vs open, wage-led vs profit-led)
+- SNA 2025 treatment of resident Consumption of Fixed Capital
+- Three regimes: Expansion · Paradox window · Joint Contraction
 
-## Key results
+## Reproducibility
 
-**Baseline (transition regime, 1–5 year horizon):**
-- Output threshold: $\gamma_Y = 1-\beta = 0.700$
-- Consumption threshold: $\gamma_C = (1-\beta)(c_\ell/c_k) - \omega_L p_{AI}(c_\ell/c_k - 1) = 2.850$
-- **Paradox window width: 2.15** (vs v1.0 misreading of 0.53)
-- Economy is wage-led: $c_\ell = 0.55 > c_k + i_\pi = 0.27$
-- Baseline $(\beta=0.30, \gamma=1.0)$ sits **inside the paradox zone** → output rises, consumption falls.
+```bash
+# From v2/ directory
 
-**Policy effectiveness (γ_C reduction):**
-1. Reinstatement subsidy (Δβ=+0.30): **−48%**
-2. UBI (τ_k=0.15, capital tax to labor): −34%
-3. Automation tax (τ_AI=0.30 on AI rent): −22%
-4. CHIPS Act (ω_L: 0.20→0.35): −9%
+# 1. Install deps
+pip install numpy matplotlib pytest jinja2 pymupdf
 
-**Critical $\omega_L$:**
-$\omega_L^* = (1-\beta)/p_{AI} = 1.40$ — exceeding unity in baseline, so industrial policy alone cannot eliminate the paradox.
+# 2. Run 272-test suite
+python3 -m pytest tests/ --cache-clear -q
+
+# 3. Full build pipeline (metrics → figures → PDFs → QA gate)
+bash scripts/build_all.sh
+```
+
+CI runs this on every push (`.github/workflows/ci.yml`).
 
 ## Repository layout
 
 ```
 v2/
-├── README.md              # this file
-├── derivation.md          # full mathematical derivation + proofs + calibration table
+├── metrics.json                          # single source of truth for all numbers
 ├── src/
-│   ├── model_v2.py        # core model (income flows, thresholds, policy)
-│   └── plots_v2.py        # figure generation
-├── tests/
-│   └── test_model_v2.py   # pytest suite (122 tests)
-└── figures/               # generated PNGs (fig1–fig5)
+│   ├── model_v2.py                       # core model + Bhaduri-Marglin closure
+│   ├── calibration_IO.py                 # Input-Output-based calibration (US/EU27/RO)
+│   ├── empirical_bridge.py               # Cui/Noy/Peng/Dell'Acqua productivity studies
+│   ├── export_metrics.py                 # computes metrics.json
+│   ├── render_docs.py                    # Jinja2 renderer (strict undefined)
+│   └── plots_v2.py                       # 6 publication figures (Okabe-Ito, STIX Two)
+├── tests/                                # 272 pytest tests
+├── paper/
+│   ├── roke-manuscript.pdf               # ROKE manuscript (19 pages)
+│   ├── manual-pedagogic-ro-v2.pdf        # Romanian pedagogical manual (32 pages)
+│   ├── exec-brief.pdf                    # Executive brief (6 pages)
+│   ├── mihai-proof-audit-packet.pdf      # Independent audit packet (5 pages)
+│   └── templates/                        # Jinja2 sources
+├── figures/                              # 6 generated PNGs
+├── derivation.md                         # full mathematical derivation
+├── scripts/build_all.sh                  # one-shot build + QA gate
+└── .github/workflows/ci.yml              # CI pipeline
 ```
 
-## Running
+## Citing
 
-```bash
-# From v2/ directory:
+**Paper (preferred for the ideas):**
+> Tornoreanu, V. (2026). *The AI Productivity Paradox: An Open-Economy Framework for Measuring Transition-Period Demand Risk.* SSRN Working Paper 6631838. https://doi.org/10.2139/ssrn.6631838
 
-# 1. Core model + baseline summary
-python3 src/model_v2.py
+**Software (for the reproducible pipeline):**
+> Tornoreanu, V. (2026). *VTornoreanu/centaur-economy-model: v2.0.0 — Open-Economy Framework (Centaur Economy)* (Version v2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24908407
 
-# 2. Test suite (122 tests, all must pass)
-python3 -m pytest tests/test_model_v2.py -v
+## AI-use disclosure
 
-# 3. Figures (5 PNGs in figures/)
-python3 src/plots_v2.py
-```
+The intellectual framework originates in the author's book *The Centaur Economy* (Tornoreanu 2026) and prior SSRN v1.0 (April 2026). Large-language-model tools were used instrumentally during v2.0 preparation: Claude (Anthropic) for software implementation under author specifications, with independent audit via ChatGPT (OpenAI) and Gemini (Google) across four MoE review cycles covering citation accuracy, numerical consistency with `metrics.json`, and mathematical rigor. The author directed every design decision, verified all derivations against primary sources, and takes full scholarly responsibility.
 
-Dependencies: `numpy`, `matplotlib`, `pytest`.
+## Licensing
 
-## Mathematical summary
+- **Code** (`src/`, `tests/`, `scripts/`, `.github/`): [MIT License](LICENSE)
+- **Documents / compiled PDFs / `derivation.md` / `metrics.json`**: [CC BY-NC-ND 4.0](LICENSE-CONTENT.md)
 
-**Primitives:** $L_0$ (labor force), $w_0$ (wage numéraire), $s$ (labor share), $c_\ell$ (MPC labor), $c_k$ (MPC capital).
+The split reflects the different roles: the code is tooling you can freely fork, adapt, and redistribute; the paper, manual, audit packet, and derived figures carry the author's scholarly voice and are distributed under Creative Commons Attribution–NonCommercial–NoDerivatives.
 
-**AI shock parameters:** $\alpha$ (displacement fraction), $\beta$ (reinstatement rate), $\gamma$ (AI output premium in wage units), $p_{AI}$ (AI operating cost in wage units), $\omega_L$ (AI-cost labor flow).
+## Co-author note
 
-**Income flows (Fix B):**
-- $wL(\alpha) = w_0 L_0 [1 + \alpha(\omega_L p_{AI} - (1-\beta))]$
-- $Y(\alpha) = Y_0 + w_0 \alpha L_0 (\gamma - (1-\beta))$
-- $rK(\alpha) = r_0 K_0 + w_0 \alpha L_0 (\gamma - \omega_L p_{AI})$
+A mathematical audit of Propositions 1–4 is in progress with an independent external verifier from the Faculty of Informatics, West University of Timișoara (UVT). Co-authorship will be reflected in a follow-up SSRN revision prior to journal submission (target: *Review of Keynesian Economics*, February 2027).
 
-**Consumption:**
-$$C(\alpha) = C_0 + w_0 \alpha L_0 [c_k \gamma - c_\ell (1-\beta) + \omega_L p_{AI}(c_\ell - c_k)]$$
+## Companion materials
 
-**Thresholds:**
-- $\gamma_Y = 1 - \beta$ (output threshold, invariant to all MPCs)
-- $\gamma_C = (1-\beta)\frac{c_\ell}{c_k} - \omega_L p_{AI}\left(\frac{c_\ell}{c_k} - 1\right)$
-- Paradox exists iff $(1-\beta) > \omega_L p_{AI}$
+- **Interactive explorer** (upcoming): https://centaureconomy.com/laborator
+- **Book homepage**: https://centaureconomy.com
+- **Earlier working paper (v1.0, Romanian)**: SSRN 6321578
 
-**Macro closure (Bhaduri–Marglin):**
-$$Y^*(\alpha) = \frac{c_\ell wL + (c_k + i_\pi) rK + I_0 Y_0}{1 - i_u}$$
+---
 
-Wage-led vs profit-led depends on sign of $c_\ell - (c_k + i_\pi)$.
-
-## Baseline calibration (transition, 1–5 years)
-
-| Parameter | Value | Source |
-|---|---|---|
-| $s$ | 0.60 | BEA NIPA Table 1.14 |
-| $c_\ell$ | 0.55 | K&V (2014) + HtM-weighted, net UI replacement |
-| $c_k$ | 0.12 | Di Maggio 2020; Fagereng 2021 (MPC on capital gains) |
-| $\beta_{SR}$ | 0.30 | Acemoglu-Restrepo (2019) lagged reinstatement |
-| $p_{AI}$ | 0.50 | 2026 frontier LLM API pricing / wage-equivalent |
-| $\omega_L$ | 0.20 | US weighted avg across chip, electricity, AI engineering, data center ops |
-
-Long-run counterfactual (Straub 2019; MSS 2021): with $c_\ell=0.30$, $c_k=0.15$, $\beta=0.55$, γ_C collapses to 1.33 — paradox narrows substantially in the long run, confirming the paradox is a **transition-period hazard**, not a steady-state prediction.
-
-## Week-by-week plan
-
-- **Week 1 (now, done)**: Core model + macro closure + corrected policies + unit tests + initial figures.
-- **Week 2**: Recalibration refinements + Monte Carlo sensitivity + long-run counterfactual table.
-- **Week 3**: Drop 5-dot overlay. Build Acemoglu-Hulten task-cost empirical bridge.
-- **Week 4**: Literature integration (10+ missing citations) + §7.2 contradiction removal + Autor misattribution removal + manuscript expansion to ~18–25 pages.
-- **Week 5**: SSRN/arXiv v2.0 posting + external macro feedback.
-- **Week 6**: Final revision + **submit to Review of Keynesian Economics**.
-
-## Confidence in current state
-
-- **Mathematical correctness**: 10/10 (122 unit tests pass, including Fix B identity on 60-point parameter grid and analytical=numerical derivatives).
-- **Economic interpretation**: 9/10 (two-threshold framing and ω_L extension validated by re-derivation; only concern is edge case at $\omega_L > \omega_L^*$ which is empirically unreachable).
-- **Journal fit (ROKE)**: 30–40% acceptance probability per MoE consensus (gap between ChatGPT 20% and Gemini 45–55%).
-
-## See also
-
-- `/Users/virgil/Downloads/AI-Consumption-Model/` — v1.0 (do NOT distribute)
-- `/Users/virgil/Documents/projects/temp/002-academic-review-formal/final-verdict.md` — academic pre-review verdict
-- SSRN 6631838 — companion informal paper (English, published)
-- SSRN 6321578 — companion informal paper (Romanian, published)
+*Virgil Tornoreanu, BBA, MSc. DS & BA*
