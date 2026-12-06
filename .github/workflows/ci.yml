@@ -44,6 +44,11 @@ jobs:
       - name: Regenerate figures (headless Agg)
         run: MPLBACKEND=Agg python src/plots_v2.py
 
+      - name: Patch monofont for Linux (Menlo is macOS-only)
+        run: |
+          cd paper
+          sed -i 's/monofont: "Menlo"/monofont: "DejaVu Sans Mono"/g' *.md
+
       - name: Compile PDFs (exec-brief, ROKE manuscript, SSRN cover, upload guide)
         run: |
           cd paper
