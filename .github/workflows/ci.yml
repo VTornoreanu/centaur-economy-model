@@ -50,12 +50,11 @@ jobs:
           sed -i 's/monofont: "Menlo"/monofont: "DejaVu Sans Mono"/g' *.md
           sed -i 's/sansfont: "Helvetica Neue"/sansfont: "DejaVu Sans"/g' *.md
 
-      - name: Compile public PDFs (exec-brief, ROKE manuscript, pedagogical manual, audit packet)
+      - name: Compile public PDFs (exec-brief, ROKE manuscript, audit packet)
         run: |
           cd paper
           pandoc exec-brief.md -o exec-brief.pdf --pdf-engine=xelatex
           pandoc roke-manuscript.md -o roke-manuscript.pdf --pdf-engine=xelatex
-          pandoc manual-pedagogic-ro-v2.md -o manual-pedagogic-ro-v2.pdf --pdf-engine=xelatex
           pandoc mihai-proof-audit-packet.md -o mihai-proof-audit-packet.pdf --pdf-engine=xelatex
 
       - name: Run pytest (skip private-file gates not applicable to public CI)
@@ -68,7 +67,7 @@ jobs:
           import sys
           failed = []
           for pdf in ['paper/exec-brief.pdf', 'paper/roke-manuscript.pdf',
-                      'paper/manual-pedagogic-ro-v2.pdf', 'paper/mihai-proof-audit-packet.pdf']:
+                      'paper/mihai-proof-audit-packet.pdf']:
               doc = fitz.open(pdf)
               total = sum(page.get_text().count(chr(0xFFFD)) + page.get_text().count(chr(0xFFFF))
                           for page in doc)
@@ -87,7 +86,6 @@ jobs:
           path: |
             paper/exec-brief.pdf
             paper/roke-manuscript.pdf
-            paper/manual-pedagogic-ro-v2.pdf
             paper/mihai-proof-audit-packet.pdf
             metrics.json
           retention-days: 30
