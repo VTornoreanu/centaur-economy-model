@@ -1,4 +1,4 @@
-name: CI — pytest + strict JSON + Jinja render + SSRN gate
+name: CI — pytest + strict JSON + Jinja render + public PDFs gate
 
 on:
   push:
@@ -49,32 +49,25 @@ jobs:
           cd paper
           sed -i 's/monofont: "Menlo"/monofont: "DejaVu Sans Mono"/g' *.md
 
-      - name: Compile PDFs (exec-brief, ROKE manuscript, SSRN cover, upload guide)
+      - name: Compile public PDFs (exec-brief, ROKE manuscript, pedagogical manual, audit packet)
         run: |
           cd paper
           pandoc exec-brief.md -o exec-brief.pdf --pdf-engine=xelatex
           pandoc roke-manuscript.md -o roke-manuscript.pdf --pdf-engine=xelatex
-          pandoc ssrn-v2-cover.md -o ssrn-v2-cover.pdf --pdf-engine=xelatex
-          pandoc ssrn-upload-guide-en.md -o ssrn-upload-guide-en.pdf --pdf-engine=xelatex
+          pandoc manual-pedagogic-ro-v2.md -o manual-pedagogic-ro-v2.pdf --pdf-engine=xelatex
+          pandoc mihai-proof-audit-packet.md -o mihai-proof-audit-packet.pdf --pdf-engine=xelatex
 
-      - name: Merge SSRN cover + manuscript into ssrn-v2.pdf
-        run: |
-          cd paper
-          rm -f ssrn-v2.pdf
-          pdfunite ssrn-v2-cover.pdf roke-manuscript.pdf ssrn-v2.pdf
+      - name: Run pytest (skip private-file gates not applicable to public CI)
+        run: python -m pytest tests/ --cache-clear -q -k "not ssrn_v2_upload_gate"
 
-      - name: Run pytest with cache clear (includes test_ssrn_v2_upload_gate)
-        run: python -m pytest tests/ --cache-clear -q
-
-      - name: PyMuPDF QA gate — 0 broken glyphs on all public PDFs
+      - name: PyMuPDF QA gate — 0 broken glyphs on public PDFs
         run: |
           python -c "
           import fitz
           import sys
           failed = []
           for pdf in ['paper/exec-brief.pdf', 'paper/roke-manuscript.pdf',
-                      'paper/ssrn-v2.pdf', 'paper/ssrn-v2-cover.pdf',
-                      'paper/ssrn-upload-guide-en.pdf']:
+                      'paper/manual-pedagogic-ro-v2.pdf', 'paper/mihai-proof-audit-packet.pdf']:
               doc = fitz.open(pdf)
               total = sum(page.get_text().count(chr(0xFFFD)) + page.get_text().count(chr(0xFFFF))
                           for page in doc)
@@ -86,16 +79,14 @@ jobs:
               sys.exit(1)
           "
 
-      - name: Upload artifacts (PDFs + metrics + form fields)
+      - name: Upload artifacts (public PDFs + metrics)
         uses: actions/upload-artifact@v4
         with:
           name: build-artifacts
           path: |
             paper/exec-brief.pdf
             paper/roke-manuscript.pdf
-            paper/ssrn-v2.pdf
-            paper/ssrn-v2-cover.pdf
-            paper/ssrn-upload-guide-en.pdf
-            paper/ssrn-form-fields.txt
+            paper/manual-pedagogic-ro-v2.pdf
+            paper/mihai-proof-audit-packet.pdf
             metrics.json
           retention-days: 30
