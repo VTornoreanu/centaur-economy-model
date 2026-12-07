@@ -627,6 +627,139 @@ Preferăm o primă conversație față în față la Facultatea de Economie UVT 
 
 \clearpage
 
+\chapteropener{Capitolul 9}{9}{Productivitatea AI endogenă și de ce politica $\beta$ e dominantă}
+
+\begin{objectives}
+Până la finalul capitolului vei:
+\begin{itemize}
+\item înțelege de ce productivitatea AI nu e un scalar fix $\gamma$, ci o funcție $\gamma(\alpha)$ descrescătoare în rata de adopție;
+\item distinge între cele trei praguri sociale și private de adopție ($\alpha_J^*$, $\alpha^*$, $\alpha_{\text{firm}}$) și putea citi \textit{gap-ul de eșec de piață} $\alpha_{\text{firm}} - \alpha^*$;
+\item explica de ce, pentru economii dependente de cloud importat (SUA, UE27, România), optimul social de adopție AI este practic zero sub calibrările empirice actuale;
+\item argumenta de ce politica $\beta$ (reintegrarea muncii) rămâne pârghia dominantă pentru deschiderea unei ferestre sigure de adopție.
+\end{itemize}
+\end{objectives}
+
+\section{9.1 De ce gamma nu e un scalar fix}
+
+Capitolele 1--8 au tratat productivitatea AI $\gamma$ ca un parametru exogen, egal pentru toate sarcinile economiei. Această simplificare a permis izolarea mecanismului paradoxului (Propozițiile 1--4 din Anexa A), dar ignoră un fapt empiric central din literatura task-based (Acemoglu \& Restrepo, 2018, 2022; Autor, 2022): \textbf{câștigurile de productivitate ale AI sunt heterogene între sarcini}, iar firmele adoptă rațional mai întâi sarcinile unde AI e cel mai productiv.
+
+\begin{intuitie}
+Cum folosești asistentul AI la job depinde de sarcină:
+\begin{itemize}
+\item \textbf{Scrisul unui email formal}: GPT-4 îți dă un draft în 30 secunde, versiune bună. Productivitate $\gamma \approx 2$.
+\item \textbf{Aranjarea unui scenariu de teatru în 3 acte cu 4 personaje care au traume distincte}: AI te poate ajuta la schelet, dar structura narativă îți cere încă 4 ore. Productivitate $\gamma \approx 1.1$.
+\item \textbf{Negocierea unei dispute salariale cu un furnizor}: AI aproape inutil. Productivitate $\gamma \approx 0.8$.
+\end{itemize}
+Dacă firma automatizează 20\% din sarcinile cele mai ușoare pentru AI, $\bar\gamma \approx 1.9$ (aproape de maximum). Dacă automatizează 80\% din sarcini, $\bar\gamma \approx 1.2$ (mult mai mic, pentru că a ajuns la sarcinile grele).
+\end{intuitie}
+
+Formal, indexăm sarcinile cu $u \in [0, 1]$ în ordinea descrescătoare a avantajului AI, și definim funcția de productivitate task-level $\gamma(u)$ ca fiind \textbf{continuă și strict descrescătoare}. Pragul de adopție $\alpha$ corespunde fracției din masa salarială pre-AI care este dislocuită.
+
+Productivitatea agregată la rata de adopție $\alpha$ este media funcției pe intervalul $[0, \alpha]$:
+$$\bar\gamma(\alpha) = \frac{1}{\alpha}\int_0^\alpha \gamma(u)\,du.$$
+
+\section{9.2 Cele trei praguri de adopție}
+
+Când înlocuim $\gamma$ scalar cu $\gamma(\alpha)$ endogen, derivatele $\partial Y_N / \partial \alpha$ și $\partial C / \partial \alpha$ nu mai sunt liniare în $\alpha$. Ele \textbf{își schimbă semnul} la valori specifice ale lui $\alpha$, corespunzătoare sarcinii marginale unde productivitatea sa iese din zona profitabilă.
+
+\textbf{Pragul producției sociale} (Propoziția 5* din Anexa C): $\alpha^*$ este valoarea unde $\gamma(\alpha^*) = \gamma_{Y,N}$. Peste $\alpha^*$, adoptarea unei noi sarcini aduce o productivitate sub pragul producției nete, deci produsul total scade.
+
+\textbf{Pragul consumului social} (Propoziția 6*): $\alpha_J^* = \text{clip}(\gamma^{-1}(\gamma_C), 0, 1)$ este valoarea unde $\gamma(\alpha_J^*) = \gamma_C$. Dacă $\gamma_C > \gamma(0)$ (caz practic pentru SUA, UE27, România), $\alpha_J^* = 0$ --- consumul scade de la prima sarcină automatizată.
+
+\textbf{Pragul privat} (Propoziția 7*): $\alpha_{\text{firm}} = \text{clip}(\gamma^{-1}(p_{AI}), 0, 1)$ este valoarea unde firma găsește că AI costă mai mult decât produce. Firmele adoptă până aici.
+
+\begin{atentie}
+Sub condițiile standard ($\gamma_C > \gamma_{Y,N} > p_{AI}$, satisfăcute de toate cele trei economii analizate), cele trei praguri sunt ordonate:
+$$\alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}}.$$
+Diferențele reprezintă trei eșecuri distincte de piață:
+\begin{itemize}
+\item \textbf{Gap de eșec de piață} $\alpha_{\text{firm}} - \alpha^* > 0$: firmele adoptă dincolo de optimul social al producției potențiale. Externalitatea ignorată: pierderea de salarii pentru muncitorii dislocuiți.
+\item \textbf{Gap de prudență} $\alpha^* - \alpha_J^* \geq 0$: chiar și la nivelul producției potențiale, consumul agregat scade deja. Externalitatea: asimetria de înclinație marginală spre consum (muncitorii consumă mai mult decât capitaliștii).
+\end{itemize}
+\end{atentie}
+
+\section{9.3 Calibrarea empirică a lui gamma(alpha)}
+
+Am calibrat $\gamma(u)$ folosind 5 studii publicate (Peng 2023, Noy-Zhang 2023, Dell'Acqua 2026 cu două puncte, Cui 2026), fiecare oferind o estimare $\gamma$ la o cuantilă specifică $u$ a masei salariale. Am testat 4 forme funcționale (liniară, exponențială, lege de putere, logistic). RMSE $\approx 0.14$--$0.16$ pentru toate, indicând heterogenitate între studii.
+
+\begin{exemplu}
+\textbf{Rezultat empiric (SUA, formă liniară cu fit)}: $\gamma_{\max} = 2.38$, $\gamma_{\min} = 0.10$.
+
+Dat fiind $\gamma_{Y,N} = 0.925$ pentru SUA:
+$$\alpha^* = \frac{\gamma_{\max} - \gamma_{Y,N}}{\gamma_{\max} - \gamma_{\min}} = \frac{2.38 - 0.925}{2.38 - 0.10} = \frac{1.455}{2.28} = 0.638.$$
+
+Dat fiind $p_{AI} = 0.50$:
+$$\alpha_{\text{firm}} = \frac{\gamma_{\max} - p_{AI}}{\gamma_{\max} - \gamma_{\min}} = \frac{2.38 - 0.50}{2.28} = 0.825.$$
+
+Dat fiind $\gamma_C = 3.283 > \gamma_{\max} = 2.38$: $\alpha_J^* = 0$ (corner).
+
+\textbf{Interpretare}: firmele vor adopta AI pe 82.5\% din sarcini, dar optimul social este doar 63.8\% (gap de eșec de piață = \textbf{19 puncte procentuale} de over-adopție). Consumul agregat scade de la prima adopție.
+\end{exemplu}
+
+\section{9.4 De ce politica beta e dominantă}
+
+Propoziția 8* din Anexa C extinde cadrul la \textbf{optimul social sub închiderea Bhaduri--Marglin} cu economie deschisă. Acolo, pragul relevant devine:
+$$\gamma_{C,\text{open}} = \gamma_C + \frac{m_M \cdot p_{AI}}{c_k}.$$
+
+Pentru SUA: $\gamma_{C,\text{open}} = 3.283 + 1.25 = 4.533$. Pentru România: $\gamma_{C,\text{open}} = 3.095 + 2.5 = 5.595$.
+
+Întrucât $\gamma_{\max}$ empiric $\approx 2.4$ este departe sub $\gamma_{C,\text{open}}$ pentru toate cele trei economii, \textbf{optimul social sub cerere realizată este} $\alpha_{\text{opt}} = 0$ \textbf{universal}. Toate adopția AI reduce producția realizată sub constrângerea de cerere Bhaduri--Marglin.
+
+\begin{atentie}
+Pierderea totală de bunăstare socială pentru SUA (la $\gamma_{\max} = 2.5$) se descompune în:
+\begin{itemize}
+\item \textbf{96.5\% externalitate de scurgere} (import de cloud spre furnizori străini)
+\item \textbf{3.5\% externalitate de producție} (over-adopție peste $\alpha^*$)
+\item \textbf{0\% externalitate de consum} (corner $\alpha_J^* = 0$ --- consumul deja scade de la prima sarcină)
+\end{itemize}
+Pentru România, cota de scurgere urcă la 99\%.
+\end{atentie}
+
+De aici ierarhia politicilor (Propoziția 8C din Anexa C):
+
+\begin{enumerate}
+\item \textbf{Reducerea $m_M$} (cloud suveran, CHIPS-equivalent): \textbf{atacă direct externalitatea dominantă}.
+\item \textbf{Creșterea $\beta$} (reintegrarea muncii): deschide fereastra sigură de adopție --- singura pârghie care poate muta $\alpha_{\text{opt}}$ de la zero în pozitiv.
+\item Creșterea $\omega_L$ (onshoring muncă): efect secundar pe scurgere.
+\item Taxa Pigouvian $\tau_{AI}$ singură: insuficientă sub regim corner.
+\end{enumerate}
+
+\begin{intuitie}
+Puse împreună, mesajul politic este:
+\begin{itemize}
+\item România nu are nevoie să \textbf{încetinească adopția AI} --- ci să \textbf{restructureze costul AI} (cloud local + reintegrare muncă). O economie de tip "centaur" nu vine de la refuzul AI, ci de la direcționarea câștigurilor spre muncă locală.
+\item Politica $\beta$ este \textbf{singura} pârghie care poate deschide o fereastră sigură, pentru că e singura care mișcă $\gamma_C$ sub $\gamma_{\max}$ la valorile empirice actuale.
+\item Taxa pe AI alone nu rezolvă nimic --- doar aliniază $\alpha_{\text{firm}}$ cu $\alpha_{\text{opt}}$, dar $\alpha_{\text{opt}} = 0$ oricum sub calibrarea actuală.
+\end{itemize}
+\end{intuitie}
+
+\section{9.5 Cum interpretezi rezultatele din acest capitol}
+
+\begin{sumar}
+\begin{itemize}
+\item $\gamma(\alpha)$ \textbf{endogenizează} productivitatea AI: mai mulți sarcini adoptate înseamnă productivitate medie mai mică (sarcinile grele vin ultime).
+\item Apar \textbf{trei praguri sociale/private de adopție}, ordonate $\alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}}$, cu diferențele cuantificând eșecurile de piață.
+\item Sub calibrarea empirică actuală, \textbf{toate trei economiile (SUA, UE27, România) sunt în regim corner}: $\alpha_J^* = \alpha_{\text{opt}} = 0$. Consumul și producția realizată scad de la prima adopție AI.
+\item \textbf{Politica $\beta$} este pârghia dominantă pentru a deschide o fereastră sigură. Cloud suveran ($m_M \downarrow$) este secundar dar critic pentru România (99\% scurgere).
+\item \textbf{Teza "economiei centaurului"} rămâne susținută: nu încetinește adopția AI, ci rebalansează redistribuția câștigurilor spre muncă locală (prin $\beta$ și $\omega_L$).
+\end{itemize}
+\end{sumar}
+
+Pentru detaliile tehnice --- funcțiile $\gamma(u)$ fittate pe cele 5 studii empirice, demonstrațiile formale ale Propozițiilor 5*--8*, și tabelul comparativ cu $v2.0$ sub $\gamma$ constant --- vezi lucrarea academică (SSRN 6631838 v2.2, Secțiunea 4.5 și Anexa C) și repo-ul reproducibil pe GitHub (\texttt{src/model\_v3.py}, 34 teste unitare).
+
+\begin{termeni}
+\begin{itemize}
+\item \textbf{Productivitate task-level} $\gamma(u)$: productivitatea AI pe sarcina de la cuantila wage-bill $u$, în unități de salariu
+\item \textbf{Cuantila masei salariale} $u$: parametrul care identifică sarcina --- ordine descrescătoare a avantajului AI
+\item \textbf{Gap de eșec de piață}: $\alpha_{\text{firm}} - \alpha^*$ --- over-adopție privată peste optimul social
+\item \textbf{Gap de prudență}: $\alpha^* - \alpha_J^*$ --- distanța între optimul producției și optimul consumului
+\item \textbf{Regim corner}: când pragul optim ($\alpha_J^*$ sau $\alpha_{\text{opt}}$) este la zero --- orice adopție AI reduce bunăstarea
+\item \textbf{$\gamma_{C,\text{open}}$}: pragul consumului în economie deschisă $= \gamma_C + m_M \cdot p_{AI} / c_k$
+\end{itemize}
+\end{termeni}
+
+\clearpage
+
 \chapteropener{Glosar bilingv}{G}{Dicționar de termeni RO-EN}
 
 \begin{center}
