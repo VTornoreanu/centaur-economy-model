@@ -31,7 +31,7 @@ A reproducible pipeline that derives a two-threshold open-economy accounting ide
 # 1. Install deps
 pip install numpy matplotlib pytest jinja2 pymupdf
 
-# 2. Run 272-test suite
+# 2. Run 273-test suite
 python3 -m pytest tests/ --cache-clear -q
 
 # 3. Full build pipeline (metrics → figures → PDFs → QA gate)
@@ -52,9 +52,9 @@ v2/
 │   ├── export_metrics.py                 # computes metrics.json
 │   ├── render_docs.py                    # Jinja2 renderer (strict undefined)
 │   └── plots_v2.py                       # 6 publication figures (Okabe-Ito, STIX Two)
-├── tests/                                # 272 pytest tests
+├── tests/                                # 273 pytest tests
 ├── paper/
-│   ├── roke-manuscript.pdf               # ROKE manuscript (19 pages)
+│   ├── roke-manuscript.pdf               # ROKE manuscript (18 pages)
 │   ├── manual-pedagogic-ro-v2.pdf        # Romanian pedagogical manual (32 pages)
 │   ├── exec-brief.pdf                    # Executive brief (6 pages)
 │   ├── mihai-proof-audit-packet.pdf      # Independent audit packet (5 pages)
@@ -90,7 +90,7 @@ A mathematical audit of Propositions 1–4 is in progress with an independent ex
 
 ## Companion materials
 
-- **Interactive explorer** (upcoming): https://centaureconomy.com/laborator
+- **Interactive explorer** (live): https://centaureconomy.com/laborator/explorer.html
 - **Book homepage**: https://centaureconomy.com
 - **Earlier working paper (v1.0, Romanian)**: SSRN 6321578
 
