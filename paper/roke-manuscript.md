@@ -31,7 +31,7 @@ abstract: |
   reinstatement subsidies, universal basic income, automation taxes, and
   CHIPS-type / onshoring industrial policy — and document their directional
   effect on $\gamma_C$. All results are fully reproducible from an open-source
-  Python/SymPy pipeline with 273+ automated
+  Python/SymPy pipeline with 307+ automated
   verification checks.
 geometry: "paperwidth=8.5in, paperheight=11in, margin=1in"
 fontsize: 11pt

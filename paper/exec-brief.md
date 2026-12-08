@@ -80,7 +80,7 @@ The signed sensitivity $\partial \gamma_C / \partial p_{AI} = m - \omega_L (c_{A
 \vfill
 
 \noindent{\color{accent}\rule{\linewidth}{0.4pt}}\\[0.05in]
-{\footnotesize\color{darkgray}\textbf{Funding request:} EUR 150,000–250,000 over 12 months \textbullet{} Open-source reproducible framework (273+ automated SymPy/pytest verification checks) \textbullet{} Target publication: \textit{Review of Keynesian Economics} \textbullet{} Dissemination: SSRN/arXiv preprint + Romanian open-access teaching companion}
+{\footnotesize\color{darkgray}\textbf{Funding request:} EUR 150,000–250,000 over 12 months \textbullet{} Open-source reproducible framework (307+ automated SymPy/pytest verification checks) \textbullet{} Target publication: \textit{Review of Keynesian Economics} \textbullet{} Dissemination: SSRN/arXiv preprint + Romanian open-access teaching companion}
 
 \newpage
 
@@ -135,7 +135,7 @@ Formalize the open-economy variant with explicit $NX = -m_M p_{AI} N$ net-export
 
 ### WP3 — Academic publication (months 6–11)
 
-Expand the formal derivation into a publication-grade 18–25 page manuscript integrating 15+ core Post-Keynesian and HANK literature citations (Kaldor, Kalecki, Bhaduri-Marglin, Onaran-Galanis, Kaplan-Moll-Violante, Straub, Auclert, Korinek-Stiglitz). Submit to *Review of Keynesian Economics* (backup: *Structural Change and Economic Dynamics*, *Metroeconomica*). Companion open-source reproducibility repository with current 273+ automated SymPy/pytest verification checks.
+Expand the formal derivation into a publication-grade 18–25 page manuscript integrating 15+ core Post-Keynesian and HANK literature citations (Kaldor, Kalecki, Bhaduri-Marglin, Onaran-Galanis, Kaplan-Moll-Violante, Straub, Auclert, Korinek-Stiglitz). Submit to *Review of Keynesian Economics* (backup: *Structural Change and Economic Dynamics*, *Metroeconomica*). Companion open-source reproducibility repository with current 307+ automated SymPy/pytest verification checks.
 
 ### WP4 — Open-access teaching companion (months 9–12)
 
@@ -165,7 +165,7 @@ The framework is **jurisdiction-neutral**: calibration swaps between US, EU, and
 \vspace{0.15in}
 
 \noindent{\color{accent}\rule{\linewidth}{0.4pt}}\\[0.05in]
-{\footnotesize\color{darkgray}\textbf{Current state:} 273+ automated verification checks pass. Reproducible Python/SymPy/matplotlib framework publicly available upon grant commencement. Technical Snapshot on Page 4 provides the full formal model summary and scope limitations for the macroeconomist reviewer.}
+{\footnotesize\color{darkgray}\textbf{Current state:} 307+ automated verification checks pass. Reproducible Python/SymPy/matplotlib framework publicly available upon grant commencement. Technical Snapshot on Page 4 provides the full formal model summary and scope limitations for the macroeconomist reviewer.}
 
 \newpage
 
@@ -234,5 +234,5 @@ $$W^* + \Pi^* \equiv y^* \equiv C^* + I^*$$
 \noindent{\color{accent}\rule{\linewidth}{0.4pt}}\\[0.05in]
 \begingroup
 \footnotesize\color{darkgray}
-\textbf{Reproducibility:} All figures and numerical values regenerate from \texttt{src/export\_metrics.py} $\to$ \texttt{metrics.json} $\to$ \texttt{src/plots\_v2.py}. 273+ automated SymPy/pytest/document-consistency checks. Full technical derivation available on request.
+\textbf{Reproducibility:} All figures and numerical values regenerate from \texttt{src/export\_metrics.py} $\to$ \texttt{metrics.json} $\to$ \texttt{src/plots\_v2.py}. 307+ automated SymPy/pytest/document-consistency checks. Full technical derivation available on request.
 \endgroup
