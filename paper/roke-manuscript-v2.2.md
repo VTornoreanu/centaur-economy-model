@@ -634,7 +634,7 @@ Since γ is continuous and strictly decreasing, γ(α) − γ_Y,N is continuous 
 - dY_N/dα > 0 for α < α* (Y_N strictly increasing)
 - dY_N/dα < 0 for α > α* (Y_N strictly decreasing)
 
-Therefore Y_N attains its unique interior maximum at α*. \\(\blacksquare\\)
+Therefore Y_N attains its unique interior maximum at α*. $\blacksquare$
 
 **Boundary cases** (direct from strict monotonicity):
 - γ(0) $\le$ γ_Y,N $\implies$ α* = 0 (Y_N is monotonically decreasing; no interior maximum)
@@ -652,11 +652,11 @@ Therefore Y_N attains its unique interior maximum at α*. \\(\blacksquare\\)
 
 $$\frac{dC}{d\alpha} = w_0 L_0 c_k \left[\gamma(\alpha) - \gamma_C\right].$$
 
-Since c_k > 0, the sign of dC/dα coincides with sign(γ(α) − γ_C). Apply IVT and strict monotonicity of γ. The clamp handles Cases B and C by returning the appropriate boundary. \\(\blacksquare\\)
+Since c_k > 0, the sign of dC/dα coincides with sign(γ(α) − γ_C). Apply IVT and strict monotonicity of γ. The clamp handles Cases B and C by returning the appropriate boundary. $\blacksquare$
 
 **Corollary (Case A, prudence gap)**: If γ_C > γ_Y,N and both γ_C < γ(0) and γ_Y,N > γ(1) hold, then α_J* < α* strictly, and the prudence gap α* − α_J* > 0.
 
-**Proof**: γ⁻¹ is strictly decreasing. From γ_C > γ_Y,N: γ⁻¹(γ_C) < γ⁻¹(γ_Y,N), i.e., α_J* < α*. \\(\blacksquare\\)
+**Proof**: γ⁻¹ is strictly decreasing. From γ_C > γ_Y,N: γ⁻¹(γ_C) < γ⁻¹(γ_Y,N), i.e., α_J* < α*. $\blacksquare$
 
 ## C.3 Proposition 7* — Three-threshold ordering
 
@@ -670,7 +670,7 @@ with strict inequalities whenever at least one corresponding root is interior.
 
 $$\gamma_C > \gamma_{Y,N} > p_{AI} \implies \gamma^{-1}(\gamma_C) < \gamma^{-1}(\gamma_{Y,N}) < \gamma^{-1}(p_{AI}).$$
 
-Clamping each to [0, 1] preserves the ordering (clip is order-preserving). Strict inequalities hold when the arguments map to interior values; equality can hold under clamping to the same boundary. \\(\blacksquare\\)
+Clamping each to [0, 1] preserves the ordering (clip is order-preserving). Strict inequalities hold when the arguments map to interior values; equality can hold under clamping to the same boundary. $\blacksquare$
 
 **Economic interpretation** (per Section 4.4.2):
 
@@ -698,7 +698,7 @@ $$\alpha^{\text{opt}} = \begin{cases} 0 & \text{if } \gamma_{C,\text{open}} \ge 
 
 $$\frac{dD_{\text{open}}}{d\alpha} = \frac{dJ}{d\alpha} + \frac{dNX}{d\alpha} = w_0 L_0 c_k [\gamma(\alpha) - \gamma_C] - w_0 L_0 m_M p_{AI} = w_0 L_0 c_k [\gamma(\alpha) - \gamma_{C,\text{open}}].$$
 
-Since γ(·) is strictly decreasing, dD_open/dα is strictly decreasing in α as well. **Interior case** $\gamma(1) < \gamma_{C,\text{open}} < \gamma(0)$: the derivative vanishes at the unique interior root α^opt of $\gamma(\alpha) = \gamma_{C,\text{open}}$. **Left corner** $\gamma_{C,\text{open}} \ge \gamma(0)$: dD_open/dα $\le$ 0 on [0,1], so α^opt = 0. **Right corner** $\gamma_{C,\text{open}} \le \gamma(1)$: dD_open/dα $\ge$ 0 on [0,1], so α^opt = 1. The US/EU27/Romania calibrations of Section 4.4 all fall in the left-corner case: across the four fitted forms γ(0) < 2.784 and γ_{C,open} $\ge$ 4.533, hence γ_{C,open} > γ(0). \\(\blacksquare\\)
+Since γ(·) is strictly decreasing, dD_open/dα is strictly decreasing in α as well. **Interior case** $\gamma(1) < \gamma_{C,\text{open}} < \gamma(0)$: the derivative vanishes at the unique interior root α^opt of $\gamma(\alpha) = \gamma_{C,\text{open}}$. **Left corner** $\gamma_{C,\text{open}} \ge \gamma(0)$: dD_open/dα $\le$ 0 on [0,1], so α^opt = 0. **Right corner** $\gamma_{C,\text{open}} \le \gamma(1)$: dD_open/dα $\ge$ 0 on [0,1], so α^opt = 1. The US/EU27/Romania calibrations of Section 4.4 all fall in the left-corner case: across the four fitted forms γ(0) < 2.784 and γ_{C,open} $\ge$ 4.533, hence γ_{C,open} > γ(0). $\blacksquare$
 
 **Remark on BM realized output**: True BM realized output y*_open(α) = [C_a + I_a(α) + i_h·Y_N·(h − h_0) + NX(α)] / [1 − i_u − c̄(α)] has a more complex derivative involving d(c̄)/dα feedback. A full BM numerical check confirming that $\alpha^{*\text{opt}}$ for the BM closure is close to the static D_open optimum is a natural follow-up for v2.3. Section 4.4 states the static impact-demand result and flags the BM realization as an open extension.
 
@@ -712,7 +712,7 @@ $$\alpha^{\text{opt}} \leq \alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}}.$$
 
 $$\gamma^{-1}(\gamma_{C,\text{open}}) < \gamma^{-1}(\gamma_C) < \gamma^{-1}(\gamma_{Y,N}) < \gamma^{-1}(p_{AI}).$$
 
-Clamping preserves ordering. The rest follows from Proposition 7*. \\(\blacksquare\\)
+Clamping preserves ordering. The rest follows from Proposition 7*. $\blacksquare$
 
 ## C.6 Proposition 8B — Impact demand loss decomposition
 
