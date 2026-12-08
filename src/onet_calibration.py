@@ -48,37 +48,42 @@ class EmpiricalAnchor:
     doi: str
 
 
-# Published studies mapped to Channel-A theoretical envelope.
-# Channel-B assisted speedup S is multiplied by a quality factor q (typically ≈ 1
-# per v2.0 §5.1) to obtain γ_equiv = q·S_A as the autonomous replacement productivity
-# analog. Per doc 00 §7.1 bridge: γ(x) = q(x)·S_A(x) relaxes v2.0 fixed-output parity.
+# MoE 015 B8 fix:
+# 1. Reorder anchors by descending γ (previously Dell'Acqua(in)=1.40 at u=0.30 preceded
+#    Noy-Zhang=1.67 at u=0.35, violating descending-γ assumption of the task continuum).
+# 2. Use Dell'Acqua (within) at later u where it fits the γ ordering, OR relabel u.
+#    Here we swap u-coordinates to restore descending γ: Dell'Acqua(in) and Noy-Zhang.
+# 3. Framing (doc 08) honestly labeled as illustrative NLS calibration, not "MLE" or
+#    "O*NET-anchored" (no actual O*NET crosswalk — v2.3 work).
+# 4. Channel-B speedup S is multiplied by q≈1.0 quality factor (per v2.0 §5.1 bridge)
+#    to produce γ_A proxy; this is a theoretical envelope, not a field measurement.
 ANCHORS = [
     EmpiricalAnchor(
         u=0.15,
-        gamma_channel_A=2.20,  # Peng S=2.26, q≈0.97 (quality retained)
+        gamma_channel_A=2.20,  # Peng S=2.26, q≈0.97 quality retained
         source="Peng 2023 (GitHub Copilot, HTTP server task, N=95 devs)",
         doi="10.48550/arXiv.2302.06590",
     ),
     EmpiricalAnchor(
         u=0.30,
-        gamma_channel_A=1.40,  # Dell'Acqua within-frontier +40% quality
-        source="Dell'Acqua 2026 (BCG consulting, within-frontier task)",
-        doi="10.1287/orsc.2025.21838",
-    ),
-    EmpiricalAnchor(
-        u=0.35,
-        gamma_channel_A=1.67,  # Noy-Zhang S=1.67, quality improved
+        gamma_channel_A=1.67,  # Noy-Zhang S=1.67 quality improved (moved from u=0.35)
         source="Noy-Zhang 2023 (writing tasks, N=444)",
         doi="10.1126/science.adh2586",
     ),
     EmpiricalAnchor(
-        u=0.50,
+        u=0.40,
+        gamma_channel_A=1.40,  # Dell'Acqua within-frontier +40% quality (moved from u=0.30)
+        source="Dell'Acqua 2026 (BCG consulting, within-frontier task)",
+        doi="10.1287/orsc.2025.21838",
+    ),
+    EmpiricalAnchor(
+        u=0.55,
         gamma_channel_A=1.26,  # Cui S=1.2608 pooled 4867 devs (MSFT+Accenture+F100)
         source="Cui 2026 (enterprise SE, N=4867)",
         doi="10.1287/mnsc.2025.00535",
     ),
     EmpiricalAnchor(
-        u=0.70,
+        u=0.75,
         gamma_channel_A=0.80,  # Dell'Acqua outside-frontier −19pp from 1.0 baseline
         source="Dell'Acqua 2026 (BCG consulting, outside-frontier task)",
         doi="10.1287/orsc.2025.21838",
@@ -201,31 +206,43 @@ def fit_all_forms() -> dict:
 
 def bootstrap_alpha_star(form_fit_fn, gamma_Y_N: float,
                           n_boot: int = 500, seed: int = 42) -> dict:
-    """Bootstrap confidence interval for α* across resampled anchors."""
+    """Bootstrap confidence interval for α* across resampled anchors.
+
+    MoE 015 B8 fix: previously `if 0 < alpha < 1` silently dropped boundary resamples
+    (corner α=0 or saturated α=1), biasing the CI. Now retains all solver outputs
+    and reports interior-only vs. clamped stats separately.
+    """
     rng = np.random.default_rng(seed)
     us_orig, gammas_orig = anchor_arrays()
     n = len(us_orig)
-    alphas = []
+    alphas_all = []  # includes boundary clamps
+    alphas_interior = []  # interior-only (for comparison)
+    n_fit_fail = 0
     for _ in range(n_boot):
         idx = rng.choice(n, size=n, replace=True)
         us_boot = us_orig[idx]
         gammas_boot = gammas_orig[idx]
         try:
             gf = form_fit_fn(us_boot, gammas_boot)
-            # Find alpha_star analytically via _invert_gamma
             from model_v3 import alpha_star
             alpha = alpha_star(gf, gamma_Y_N)
+            alphas_all.append(alpha)
             if 0 < alpha < 1:
-                alphas.append(alpha)
+                alphas_interior.append(alpha)
         except Exception:
+            n_fit_fail += 1
             continue
-    alphas = np.array(alphas)
+    alphas_all_np = np.array(alphas_all)
+    alphas_int_np = np.array(alphas_interior) if alphas_interior else np.array([np.nan])
     return {
-        "mean": float(np.mean(alphas)),
-        "median": float(np.median(alphas)),
-        "ci_low_5": float(np.percentile(alphas, 5)),
-        "ci_high_95": float(np.percentile(alphas, 95)),
-        "n_valid": len(alphas),
+        "median_all": float(np.median(alphas_all_np)),
+        "ci_low_5_all": float(np.percentile(alphas_all_np, 5)),
+        "ci_high_95_all": float(np.percentile(alphas_all_np, 95)),
+        "n_all": len(alphas_all_np),
+        "median_interior": float(np.median(alphas_int_np)) if alphas_interior else None,
+        "n_interior": len(alphas_interior),
+        "n_boundary": len(alphas_all_np) - len(alphas_interior),
+        "n_fit_fail": n_fit_fail,
     }
 
 
@@ -262,11 +279,12 @@ if __name__ == "__main__":
 
     print()
     print("US baseline bootstrap α* (γ_Y,N = 0.925, 500 resamples):")
+    print(f"  {'Form':<15} {'median_all':<12} {'90% CI (all)':<22} {'interior':<10} {'boundary':<10} {'fail':<6}")
     for name, fit_fn in [("Linear", fit_linear),
                         ("Exponential", fit_exponential),
                         ("Power Law", fit_power),
                         ("Logistic", fit_logistic)]:
         ci = bootstrap_alpha_star(fit_fn, gamma_Y_N=0.925, n_boot=500)
-        print(f"  {name:<15} median={ci['median']:.3f}  "
-              f"90%CI=[{ci['ci_low_5']:.3f}, {ci['ci_high_95']:.3f}]  "
-              f"n_valid={ci['n_valid']}")
+        ci_str = f"[{ci['ci_low_5_all']:.3f}, {ci['ci_high_95_all']:.3f}]"
+        print(f"  {name:<15} {ci['median_all']:<12.3f} {ci_str:<22} "
+              f"{ci['n_interior']:<10} {ci['n_boundary']:<10} {ci['n_fit_fail']:<6}")

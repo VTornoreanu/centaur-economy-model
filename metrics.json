@@ -246,7 +246,7 @@
     "interpretation": "The four published studies (Noy-Zhang 2023, Peng 2023, Dell'Acqua 2026, Cui 2026) directly measure augmented task-level effects and are naturally mapped to Channel B (\u03b1_implied up to 0.40 at Peng optimistic realization). Under fixed-output consolidation, \u03b3_equiv = 1.0 for every S > 1 \u2014 so the paradox claim is strengthened by EMPIRICAL \u03b1 being large, not by \u03b3 being small. Channel A (autonomous replacement) requires separate field evidence on displacement + output + cost; the task experiments DO NOT identify it."
   },
   "verification": {
-    "tests_collected": 273,
+    "tests_collected": 307,
     "test_status": "run `pytest tests/ --cache-clear -q` to verify pass count"
   },
   "monte_carlo_gamma_1": {

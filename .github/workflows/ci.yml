@@ -30,19 +30,26 @@ jobs:
       - name: Regenerate metrics.json (strict JSON)
         run: python src/export_metrics.py
 
-      - name: Verify metrics.json is strict RFC 8259 (no NaN, Infinity)
+      - name: Regenerate metrics_v3.json (v2.2 endogenous γ(α))
+        run: python src/calibration_v3.py
+
+      - name: Verify metrics.json + metrics_v3.json are strict RFC 8259 (no NaN, Infinity)
         run: |
           python -c "import json
           def reject(v): raise ValueError(f'Invalid JSON constant {v}')
-          with open('metrics.json') as f:
-              json.load(f, parse_constant=reject)
-          print('metrics.json valid strict JSON')"
+          for f in ['metrics.json', 'metrics_v3.json']:
+              with open(f) as fh:
+                  json.load(fh, parse_constant=reject)
+              print(f'{f} valid strict JSON')"
 
       - name: Render Jinja2 templates (StrictUndefined catches drift)
         run: python src/render_docs.py
 
-      - name: Regenerate figures (headless Agg)
+      - name: Regenerate v2.0 figures (headless Agg)
         run: MPLBACKEND=Agg python src/plots_v2.py
+
+      - name: Regenerate v2.2 figures (fig7 fit, fig8 paradox, fig9 Romania)
+        run: MPLBACKEND=Agg python src/plots_v3.py
 
       - name: Patch macOS-only fonts for Linux runner (Menlo, Helvetica Neue)
         run: |
@@ -50,14 +57,15 @@ jobs:
           sed -i 's/monofont: "Menlo"/monofont: "DejaVu Sans Mono"/g' *.md
           sed -i 's/sansfont: "Helvetica Neue"/sansfont: "DejaVu Sans"/g' *.md
 
-      - name: Compile public PDFs (exec-brief, ROKE manuscript, audit packet)
+      - name: Compile public PDFs (exec-brief, ROKE v2.0, ROKE v2.2, audit packet)
         run: |
           cd paper
           pandoc exec-brief.md -o exec-brief.pdf --pdf-engine=xelatex
           pandoc roke-manuscript.md -o roke-manuscript.pdf --pdf-engine=xelatex
+          pandoc roke-manuscript-v2.2.md -o roke-manuscript-v2.2.pdf --pdf-engine=xelatex
           pandoc mihai-proof-audit-packet.md -o mihai-proof-audit-packet.pdf --pdf-engine=xelatex
 
-      - name: Run pytest (skip private-file gates not applicable to public CI)
+      - name: Run pytest (307 tests — skip private-file gates not applicable to public CI)
         run: python -m pytest tests/ --cache-clear -q -k "not ssrn_v2_upload_gate"
 
       - name: PyMuPDF QA gate — 0 broken glyphs on public PDFs
@@ -67,6 +75,7 @@ jobs:
           import sys
           failed = []
           for pdf in ['paper/exec-brief.pdf', 'paper/roke-manuscript.pdf',
+                      'paper/roke-manuscript-v2.2.pdf',
                       'paper/mihai-proof-audit-packet.pdf']:
               doc = fitz.open(pdf)
               total = sum(page.get_text().count(chr(0xFFFD)) + page.get_text().count(chr(0xFFFF))
@@ -86,6 +95,8 @@ jobs:
           path: |
             paper/exec-brief.pdf
             paper/roke-manuscript.pdf
+            paper/roke-manuscript-v2.2.pdf
             paper/mihai-proof-audit-packet.pdf
             metrics.json
+            metrics_v3.json
           retention-days: 30

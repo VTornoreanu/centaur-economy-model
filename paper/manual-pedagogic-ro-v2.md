@@ -627,7 +627,7 @@ Preferăm o primă conversație față în față la Facultatea de Economie UVT 
 
 \clearpage
 
-\chapteropener{Capitolul 9}{9}{Productivitatea AI endogenă și de ce politica $\beta$ e dominantă}
+\chapteropener{Capitolul 9}{9}{Productivitatea AI endogenă și pragul $\beta_{\text{safe}}$ de reintegrare}
 
 \begin{objectives}
 Până la finalul capitolului vei:
@@ -635,7 +635,7 @@ Până la finalul capitolului vei:
 \item înțelege de ce productivitatea AI nu e un scalar fix $\gamma$, ci o funcție $\gamma(\alpha)$ descrescătoare în rata de adopție;
 \item distinge între cele trei praguri sociale și private de adopție ($\alpha_J^*$, $\alpha^*$, $\alpha_{\text{firm}}$) și putea citi \textit{gap-ul de eșec de piață} $\alpha_{\text{firm}} - \alpha^*$;
 \item explica de ce, pentru economii dependente de cloud importat (SUA, UE27, România), optimul social de adopție AI este practic zero sub calibrările empirice actuale;
-\item argumenta de ce politica $\beta$ (reintegrarea muncii) rămâne pârghia dominantă pentru deschiderea unei ferestre sigure de adopție.
+\item argumenta de ce politica $\beta$ (reintegrarea muncii) are un rol pivot pentru deschiderea unei ferestre sigure de adopție (pragul $\beta_{\text{safe}}$).
 \end{itemize}
 \end{objectives}
 
@@ -653,7 +653,7 @@ Cum folosești asistentul AI la job depinde de sarcină:
 Dacă firma automatizează 20\% din sarcinile cele mai ușoare pentru AI, $\bar\gamma \approx 1.9$ (aproape de maximum). Dacă automatizează 80\% din sarcini, $\bar\gamma \approx 1.2$ (mult mai mic, pentru că a ajuns la sarcinile grele).
 \end{intuitie}
 
-Formal, indexăm sarcinile cu $u \in [0, 1]$ în ordinea descrescătoare a avantajului AI, și definim funcția de productivitate task-level $\gamma(u)$ ca fiind \textbf{continuă și strict descrescătoare}. Pragul de adopție $\alpha$ corespunde fracției din masa salarială pre-AI care este dislocuită.
+Formal, indexăm sarcinile cu $u \in [0, 1]$ în ordinea descrescătoare a avantajului AI, și definim funcția de productivitate task-level $\gamma(u)$ ca fiind \textbf{continuă și strict descrescătoare}. Pragul de adopție $\alpha$ corespunde fracției din masa salarială pre-AI care este dislocată.
 
 Productivitatea agregată la rata de adopție $\alpha$ este media funcției pe intervalul $[0, \alpha]$:
 $$\bar\gamma(\alpha) = \frac{1}{\alpha}\int_0^\alpha \gamma(u)\,du.$$
@@ -673,63 +673,64 @@ Sub condițiile standard ($\gamma_C > \gamma_{Y,N} > p_{AI}$, satisfăcute de to
 $$\alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}}.$$
 Diferențele reprezintă trei eșecuri distincte de piață:
 \begin{itemize}
-\item \textbf{Gap de eșec de piață} $\alpha_{\text{firm}} - \alpha^* > 0$: firmele adoptă dincolo de optimul social al producției potențiale. Externalitatea ignorată: pierderea de salarii pentru muncitorii dislocuiți.
+\item \textbf{Gap de eșec de piață} $\alpha_{\text{firm}} - \alpha^* > 0$: firmele adoptă dincolo de optimul social al producției potențiale. Externalitatea ignorată: pierderea de salarii pentru muncitorii dislocați.
 \item \textbf{Gap de prudență} $\alpha^* - \alpha_J^* \geq 0$: chiar și la nivelul producției potențiale, consumul agregat scade deja. Externalitatea: asimetria de înclinație marginală spre consum (muncitorii consumă mai mult decât capitaliștii).
 \end{itemize}
 \end{atentie}
 
 \section{9.3 Calibrarea empirică a lui gamma(alpha)}
 
-Am calibrat $\gamma(u)$ folosind 5 studii publicate (Peng 2023, Noy-Zhang 2023, Dell'Acqua 2026 cu două puncte, Cui 2026), fiecare oferind o estimare $\gamma$ la o cuantilă specifică $u$ a masei salariale. Am testat 4 forme funcționale (liniară, exponențială, lege de putere, logistic). RMSE $\approx 0.14$--$0.16$ pentru toate, indicând heterogenitate între studii.
+Am calibrat $\gamma(u)$ folosind 5 studii publicate (Peng 2023, Noy-Zhang 2023, Dell'Acqua 2026 cu două puncte, Cui 2026), fiecare oferind o estimare $\gamma$ la o cuantilă specifică $u$ a masei salariale. Am testat 4 forme funcționale (liniară, exponențială, lege de putere, logistic). RMSE $\approx 0.06$--$0.09$ pentru toate, indicând potrivire rezonabilă dată fiind natura ilustrativă a coordonatelor $u$.
 
 \begin{exemplu}
-\textbf{Rezultat empiric (SUA, formă liniară cu fit)}: $\gamma_{\max} = 2.38$, $\gamma_{\min} = 0.10$.
+\textbf{Rezultat empiric (SUA, formă liniară cu fit pe 5 ancore reordonate descendent)}: $\gamma_{\max} = 2.411$, $\gamma_{\min} = 0.214$.
 
 Dat fiind $\gamma_{Y,N} = 0.925$ pentru SUA:
-$$\alpha^* = \frac{\gamma_{\max} - \gamma_{Y,N}}{\gamma_{\max} - \gamma_{\min}} = \frac{2.38 - 0.925}{2.38 - 0.10} = \frac{1.455}{2.28} = 0.638.$$
+$$\alpha^* = \frac{\gamma_{\max} - \gamma_{Y,N}}{\gamma_{\max} - \gamma_{\min}} = \frac{2.411 - 0.925}{2.411 - 0.214} = \frac{1.486}{2.197} = 0.676.$$
 
 Dat fiind $p_{AI} = 0.50$:
-$$\alpha_{\text{firm}} = \frac{\gamma_{\max} - p_{AI}}{\gamma_{\max} - \gamma_{\min}} = \frac{2.38 - 0.50}{2.28} = 0.825.$$
+$$\alpha_{\text{firm}} = \frac{\gamma_{\max} - p_{AI}}{\gamma_{\max} - \gamma_{\min}} = \frac{2.411 - 0.50}{2.197} = 0.870.$$
 
-Dat fiind $\gamma_C = 3.283 > \gamma_{\max} = 2.38$: $\alpha_J^* = 0$ (corner).
+Dat fiind $\gamma_C = 3.283 > \gamma_{\max} = 2.411$: $\alpha_J^* = 0$ (corner).
 
-\textbf{Interpretare}: firmele vor adopta AI pe 82.5\% din sarcini, dar optimul social este doar 63.8\% (gap de eșec de piață = \textbf{19 puncte procentuale} de over-adopție). Consumul agregat scade de la prima adopție.
+\textbf{Interpretare}: firmele vor adopta AI pe 87\% din sarcini, dar optimul social al producției este doar 67.6\% (gap de eșec de piață = \textbf{19.4 puncte procentuale} de over-adopție). Consumul agregat scade de la prima adopție.
 \end{exemplu}
 
-\section{9.4 De ce politica beta e dominantă}
+\section{9.4 Descompunerea pierderii și canalele de politică}
 
-Propoziția 8* din Anexa C extinde cadrul la \textbf{optimul social sub închiderea Bhaduri--Marglin} cu economie deschisă. Acolo, pragul relevant devine:
+Propoziția 8* din Anexa C extinde cadrul la \textbf{optimul social sub cererea agregată de impact} $D_{\text{open}}(\alpha) = J(\alpha) + I_a + NX(\alpha)$ (verificarea Bhaduri--Marglin cu feedback complet de consum este flagged pentru revizia v2.3). Acolo, pragul relevant devine:
 $$\gamma_{C,\text{open}} = \gamma_C + \frac{m_M \cdot p_{AI}}{c_k}.$$
 
-Pentru SUA: $\gamma_{C,\text{open}} = 3.283 + 1.25 = 4.533$. Pentru România: $\gamma_{C,\text{open}} = 3.095 + 2.5 = 5.595$.
+Pentru SUA: $\gamma_{C,\text{open}} = 3.283 + 1.25 = 4.533$. Pentru România (cu MPC-urile canonice $c_k = 0.15$, nu $0.12$): $\gamma_{C,\text{open}} = 3.095 + 0.60 \cdot 0.50 / 0.15 = 5.095$.
 
-Întrucât $\gamma_{\max}$ empiric $\approx 2.4$ este departe sub $\gamma_{C,\text{open}}$ pentru toate cele trei economii, \textbf{optimul social sub cerere realizată este} $\alpha_{\text{opt}} = 0$ \textbf{universal}. Toate adopția AI reduce producția realizată sub constrângerea de cerere Bhaduri--Marglin.
+Întrucât $\gamma_{\max}$ empiric $\approx 2.4$ este departe sub $\gamma_{C,\text{open}}$ pentru toate cele trei economii, \textbf{optimul social sub cererea de impact este} $\alpha_{\text{opt}} = 0$ \textbf{universal}. Orice adopție AI reduce cererea agregată de impact sub externalitățile MPC + scurgere.
 
 \begin{atentie}
-Pierderea totală de bunăstare socială pentru SUA (la $\gamma_{\max} = 2.5$) se descompune în:
+Pierderea de cerere de impact pentru SUA (la $\gamma_{\max} = 2.5$, formă liniară) se descompune exact în:
 \begin{itemize}
-\item \textbf{96.5\% externalitate de scurgere} (import de cloud spre furnizori străini)
-\item \textbf{3.5\% externalitate de producție} (over-adopție peste $\alpha^*$)
-\item \textbf{0\% externalitate de consum} (corner $\alpha_J^* = 0$ --- consumul deja scade de la prima sarcină)
+\item \textbf{58.8\% externalitate de consum (asimetrie MPC)}: muncitorii dislocați consumă mai mult per dolar decât acționarii AI. $L_J = 0.2140$ unități de $w_0 L_0$.
+\item \textbf{41.2\% externalitate de scurgere străină}: import de cloud spre furnizori nerezidenți. $L_{NX} = 0.1500$ unități de $w_0 L_0$.
 \end{itemize}
-Pentru România, cota de scurgere urcă la 99\%.
+Total: $L_D = L_J + L_{NX} = 0.3640$ unități de $w_0 L_0$. Externalitatea de consum este \textbf{canalul mai mare} (59\%), dar această pondere caracterizează doar magnitudinea canalelor și nu se traduce direct într-o ierarhie welfare a pârghiilor: la rata privată curentă de adopție, o creștere cu un punct procentual a $\beta$ și o reducere cu un punct procentual a $m_M$ (realocat spre capital intern) produc câștiguri comparabile în cererea de impact ($\approx 0.0055 W_0\alpha$ versus $\approx 0.0056 W_0\alpha$ pentru SUA).
 \end{atentie}
 
-De aici ierarhia politicilor (Propoziția 8C din Anexa C):
+Canalele de politică disponibile (Propoziția 8C din Anexa C):
 
 \begin{enumerate}
-\item \textbf{Reducerea $m_M$} (cloud suveran, CHIPS-equivalent): \textbf{atacă direct externalitatea dominantă}.
-\item \textbf{Creșterea $\beta$} (reintegrarea muncii): deschide fereastra sigură de adopție --- singura pârghie care poate muta $\alpha_{\text{opt}}$ de la zero în pozitiv.
-\item Creșterea $\omega_L$ (onshoring muncă): efect secundar pe scurgere.
-\item Taxa Pigouvian $\tau_{AI}$ singură: insuficientă sub regim corner.
+\item \textbf{Creșterea $\beta$} (reintegrarea muncii) --- o creștere de o unitate a $\beta$ reduce $\gamma_C$ cu $c_\ell/c_k$ (echivalent, $0.01 \cdot c_\ell/c_k$ pe punct procentual), atacând canalul de asimetrie MPC. Are un rol \textbf{pivot} pentru deschiderea ferestrei sigure de adopție: pentru SUA la $\gamma_{\max} = 2.5$, pragul $\beta_{\text{safe}} = 0.47$.
+\item \textbf{Reducerea $m_M$} (cloud suveran, CHIPS-equivalent) --- realocarea unei unități de $m_M$ spre capital intern (astfel încât $m = m_M + m_D$ și termenul de scurgere scad amândouă) reduce $\gamma_{C,\text{open}}$ cu $p_{AI}(1 + 1/c_k)$ (echivalent, $0.01 \cdot p_{AI}(1 + 1/c_k)$ pe punct procentual), atacând canalul de scurgere. \textbf{Critică pentru România} unde $m_M = 0.60$.
+\item \textbf{Creșterea $\omega_L$} (onshoring muncă locală AI) --- efect dual, afectează atât $\gamma_C$ cât și $\gamma_{Y,N}$.
+\item \textbf{Taxa Pigouvian $\tau_{AI}$}: aliniază $\alpha_{\text{firm}}$ cu $\alpha_{\text{opt}}$ via Propoziția 8C, dar nu poate muta $\alpha_{\text{opt}}$ sub regim corner. Complementară lui $\beta$.
 \end{enumerate}
+
+Un clasament welfare-level ar necesita specificarea costurilor de implementare, dincolo de scopul acestui exercițiu static.
 
 \begin{intuitie}
 Puse împreună, mesajul politic este:
 \begin{itemize}
 \item România nu are nevoie să \textbf{încetinească adopția AI} --- ci să \textbf{restructureze costul AI} (cloud local + reintegrare muncă). O economie de tip "centaur" nu vine de la refuzul AI, ci de la direcționarea câștigurilor spre muncă locală.
-\item Politica $\beta$ este \textbf{singura} pârghie care poate deschide o fereastră sigură, pentru că e singura care mișcă $\gamma_C$ sub $\gamma_{\max}$ la valorile empirice actuale.
-\item Taxa pe AI alone nu rezolvă nimic --- doar aliniază $\alpha_{\text{firm}}$ cu $\alpha_{\text{opt}}$, dar $\alpha_{\text{opt}} = 0$ oricum sub calibrarea actuală.
+\item La celelalte cote date, creșterea lui $\beta$ reduce pragul consumului $\gamma_C$ către $\gamma_{\max}$ și deschide fereastra sigură. Realocările între componentele costului AI (de exemplu $m_M \to \omega_L$) pot reduce și ele $\gamma_C$ și $\gamma_{C,\text{open}}$ sub $\gamma(0)$; reintegrarea rămâne pivotul specific pragului $\beta_{\text{safe}}$.
+\item Taxa pe AI singură nu rezolvă nimic --- doar aliniază $\alpha_{\text{firm}}$ cu $\alpha_{\text{opt}}$, dar $\alpha_{\text{opt}} = 0$ oricum sub calibrarea actuală.
 \end{itemize}
 \end{intuitie}
 
@@ -737,15 +738,15 @@ Puse împreună, mesajul politic este:
 
 \begin{sumar}
 \begin{itemize}
-\item $\gamma(\alpha)$ \textbf{endogenizează} productivitatea AI: mai mulți sarcini adoptate înseamnă productivitate medie mai mică (sarcinile grele vin ultime).
+\item $\gamma(\alpha)$ \textbf{endogenizează} productivitatea AI: mai multe sarcini adoptate înseamnă productivitate medie mai mică (sarcinile grele vin ultime).
 \item Apar \textbf{trei praguri sociale/private de adopție}, ordonate $\alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}}$, cu diferențele cuantificând eșecurile de piață.
-\item Sub calibrarea empirică actuală, \textbf{toate trei economiile (SUA, UE27, România) sunt în regim corner}: $\alpha_J^* = \alpha_{\text{opt}} = 0$. Consumul și producția realizată scad de la prima adopție AI.
-\item \textbf{Politica $\beta$} este pârghia dominantă pentru a deschide o fereastră sigură. Cloud suveran ($m_M \downarrow$) este secundar dar critic pentru România (99\% scurgere).
+\item Sub calibrarea empirică actuală, \textbf{toate trei economiile (SUA, UE27, România) sunt în regim corner}: $\alpha_J^* = \alpha_{\text{opt}} = 0$. Consumul și cererea de impact scad de la prima adopție AI.
+\item \textbf{Canalele de politică au pondere diferită pe țări}: în SUA externalitatea de consum = 59\% din pierdere (vs. 41\% scurgere), în România scurgerea ajunge la 55\% (vs. 45\% consum). Ponderile descriu magnitudinea canalelor — nu ierarhia pârghiilor: o creștere cu un punct procentual a $\beta$ și o reducere cu un punct procentual a $m_M$ (realocat spre capital intern) produc câștiguri aproape identice în cererea de impact la rata privată curentă de adopție. Un clasament welfare-level ar necesita specificarea costurilor de implementare, dincolo de scopul acestui exercițiu static. Ambele pârghii sunt complementare.
 \item \textbf{Teza "economiei centaurului"} rămâne susținută: nu încetinește adopția AI, ci rebalansează redistribuția câștigurilor spre muncă locală (prin $\beta$ și $\omega_L$).
 \end{itemize}
 \end{sumar}
 
-Pentru detaliile tehnice --- funcțiile $\gamma(u)$ fittate pe cele 5 studii empirice, demonstrațiile formale ale Propozițiilor 5*--8*, și tabelul comparativ cu $v2.0$ sub $\gamma$ constant --- vezi lucrarea academică (SSRN 6631838 v2.2, Secțiunea 4.5 și Anexa C) și repo-ul reproducibil pe GitHub (\texttt{src/model\_v3.py}, 34 teste unitare).
+Pentru detaliile tehnice --- funcțiile $\gamma(u)$ calibrate pe cele 5 studii empirice, demonstrațiile formale ale Propozițiilor 5*--8*, și tabelul comparativ cu $v2.0$ sub $\gamma$ constant --- vezi lucrarea academică (SSRN 6631838 v2.2, Secțiunea 4.5 și Anexa C) și repo-ul reproducibil pe GitHub (\texttt{src/model\_v3.py}, 34 teste unitare).
 
 \begin{termeni}
 \begin{itemize}

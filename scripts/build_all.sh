@@ -9,12 +9,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-echo "=== Step 1/5: Regenerate metrics.json ==="
+echo "=== Step 1/5: Regenerate metrics (v2.0 + v2.2) ==="
 python3 src/export_metrics.py
+python3 src/calibration_v3.py
 
 echo ""
-echo "=== Step 2/5: Regenerate figures ==="
+echo "=== Step 2/5: Regenerate figures (v2.0 + v2.2) ==="
 python3 src/plots_v2.py
+python3 src/plots_v3.py
 
 echo ""
 echo "=== Step 3/5: Render templates (if any) ==="
@@ -23,7 +25,7 @@ python3 src/render_docs.py
 echo ""
 echo "=== Step 4/5: Compile PDFs ==="
 cd paper
-for md in exec-brief.md week2-build.md week4-build.md roke-manuscript.md mihai-proof-audit-packet.md ssrn-v2-cover.md ssrn-upload-guide-en.md; do
+for md in exec-brief.md week2-build.md week4-build.md roke-manuscript.md roke-manuscript-v2.2.md mihai-proof-audit-packet.md ssrn-v2-cover.md ssrn-v2.2-cover.md ssrn-upload-guide-en.md; do
     if [[ -f "$md" ]]; then
         pdf="${md%.md}.pdf"
         echo "  Compiling $md → $pdf"
@@ -42,6 +44,12 @@ if command -v pdfunite >/dev/null 2>&1 && [[ -f ssrn-v2-cover.pdf && -f roke-man
     pdfunite ssrn-v2-cover.pdf roke-manuscript.pdf ssrn-v2.pdf
     echo "  Merged ssrn-v2.pdf (cover + manuscript)"
 fi
+# Merge SSRN v2.2 package (cover + v2.2 manuscript) if both PDFs exist
+if command -v pdfunite >/dev/null 2>&1 && [[ -f ssrn-v2.2-cover.pdf && -f roke-manuscript-v2.2.pdf ]]; then
+    rm -f ssrn-v2.2.pdf
+    pdfunite ssrn-v2.2-cover.pdf roke-manuscript-v2.2.pdf ssrn-v2.2.pdf
+    echo "  Merged ssrn-v2.2.pdf (cover + v2.2 manuscript)"
+fi
 cd ..
 
 # PyMuPDF QA gate: 0 broken glyphs + page count check
@@ -55,9 +63,12 @@ paper_dir = Path("paper")
 failed = []
 for pdf_name, max_pages in [("exec-brief.pdf", 8), ("week2-build.pdf", 20),
                              ("week4-build.pdf", 20), ("roke-manuscript.pdf", 30),
+                             ("roke-manuscript-v2.2.pdf", 40),
                              ("mihai-proof-audit-packet.pdf", 6),
                              ("ssrn-v2-cover.pdf", 4),
                              ("ssrn-v2.pdf", 28),
+                             ("ssrn-v2.2-cover.pdf", 4),
+                             ("ssrn-v2.2.pdf", 40),
                              ("ssrn-upload-guide-en.pdf", 6)]:
     pdf_path = paper_dir / pdf_name
     if not pdf_path.exists():

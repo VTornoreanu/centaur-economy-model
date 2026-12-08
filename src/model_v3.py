@@ -62,11 +62,18 @@ class LinearGamma:
         assert self.gm_max > self.gm_min >= 0, "need γ_max > γ_min ≥ 0"
 
     def gamma(self, u: float) -> float:
+        if u <= 0:
+            return self.gm_max
+        if u >= 1:
+            return self.gm_min
         return self.gm_max - (self.gm_max - self.gm_min) * u
 
     def gamma_bar(self, alpha: float) -> float:
         if alpha <= 0:
             return self.gm_max
+        if alpha >= 1:
+            # ∫₀¹ γ(u) du / 1 = γ_max − Δ/2 = (γ_max + γ_min) / 2
+            return (self.gm_max + self.gm_min) / 2
         return self.gm_max - (self.gm_max - self.gm_min) * alpha / 2
 
     def gamma_max(self) -> float:
@@ -91,6 +98,13 @@ class ExponentialGamma:
         assert self.kappa > 0
 
     def gamma(self, u: float) -> float:
+        if u <= 0:
+            return self.gm_max
+        if u >= 1:
+            return self.gm_min
+        # MoE 015 B10 fix: κ→0 limit uses linear form (avoids 0/0 at small κ)
+        if self.kappa < 1e-8:
+            return self.gm_max - (self.gm_max - self.gm_min) * u
         denom = 1 - math.exp(-self.kappa)
         return self.gm_min + (self.gm_max - self.gm_min) * (
             math.exp(-self.kappa * u) - math.exp(-self.kappa)
@@ -99,6 +113,12 @@ class ExponentialGamma:
     def gamma_bar(self, alpha: float) -> float:
         if alpha <= 0:
             return self.gm_max
+        # MoE 015 R2 B10 fix: tiny-α cancellation guard
+        if alpha <= 1e-12:
+            return self.gamma(0.0)
+        # MoE 015 R1 B10 fix: κ→0 limit uses linear form (triangle integral)
+        if self.kappa < 1e-8:
+            return self.gm_max - (self.gm_max - self.gm_min) * alpha / 2
         denom = 1 - math.exp(-self.kappa)
         integral = (1 - math.exp(-self.kappa * alpha)) / self.kappa - alpha * math.exp(-self.kappa)
         return self.gm_min + (self.gm_max - self.gm_min) / alpha * integral / denom
@@ -134,6 +154,9 @@ class PowerLawGamma:
     def gamma_bar(self, alpha: float) -> float:
         if alpha <= 0:
             return self.gm_max
+        # MoE 015 R2 B10 fix: tiny-α cancellation guard
+        if alpha <= 1e-12:
+            return self.gamma(0.0)
         if alpha >= 1:
             # Full integration: (1/1)·∫₀¹ γ(u) du = γ_min + (γ_max − γ_min)/(η+1)
             return self.gm_min + (self.gm_max - self.gm_min) / (self.eta + 1)
@@ -176,6 +199,9 @@ class LogisticGamma:
     def gamma_bar(self, alpha: float) -> float:
         if alpha <= 0:
             # lim α→0⁺ γ̄(α) = γ(0), not the γ_max asymptote
+            return self.gamma(0.0)
+        # MoE 015 R2 B10 fix: tiny-α cancellation guard (log-sum-exp loses precision)
+        if alpha <= 1e-12:
             return self.gamma(0.0)
         # Overflow-safe log-sum-exp: use softplus(z) = log(1+exp(z))
         # stable form: max(z, 0) + log(1 + exp(-|z|))
@@ -256,7 +282,7 @@ def three_thresholds(
         "alpha_firm": aF,
         "prudence_gap": aS - aJ,
         "market_failure_gap": aF - aS,
-        "ordering_holds": aJ <= aS <= aF + 1e-9,
+        "ordering_holds": (aJ <= aS + 1e-9) and (aS <= aF + 1e-9),
     }
 
 

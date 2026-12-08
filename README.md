@@ -1,4 +1,4 @@
-# The Centaur Economy — Open-Economy Framework (v2.0)
+# The Centaur Economy — Open-Economy Framework (v2.2)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24908407.svg)](https://doi.org/10.5281/zenodo.24908407)
 [![SSRN](https://img.shields.io/badge/SSRN-6631838-brightgreen)](https://ssrn.com/abstract=6631838)
@@ -6,22 +6,23 @@
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](LICENSE)
 [![Docs: CC BY-NC-ND 4.0](https://img.shields.io/badge/Docs-CC%20BY--NC--ND%204.0-orange)](LICENSE-CONTENT.md)
 
-Formal Post-Keynesian open-economy framework for **The AI Productivity Paradox**. Companion code and materials to SSRN 6631838 v2.0 (December 2026).
+Formal Post-Keynesian open-economy framework for **The AI Productivity Paradox**. Companion code and materials to SSRN 6631838 v2.2 (December 2026 revision).
 
-- **Paper (SSRN):** [10.2139/ssrn.6631838](https://ssrn.com/abstract=6631838)
-- **Software DOI (v2.0.0):** [10.5281/zenodo.24908407](https://doi.org/10.5281/zenodo.24908407)
+- **Paper (SSRN):** [10.2139/ssrn.6631838](https://ssrn.com/abstract=6631838) — v2.2 live (adds §4.4 endogenous γ(α) + Appendix C)
+- **Software DOI (v2.0.0, latest release):** [10.5281/zenodo.24908407](https://doi.org/10.5281/zenodo.24908407)
 - **Concept DOI (always-latest):** [10.5281/zenodo.24908406](https://doi.org/10.5281/zenodo.24908406)
 - **Book:** *The Centaur Economy: When AI Efficiency Kills Its Own Demand* (AAD Intelligence Publishing, 2026)
 
 ## What this repo contains
 
-A reproducible pipeline that derives a two-threshold open-economy accounting identity for the AI productivity paradox, calibrates it for three economies (US, EU27, Romania), and generates the manuscript, figures, and audit materials from a single source of truth (`metrics.json`).
+A reproducible pipeline that derives a two-threshold open-economy accounting identity for the AI productivity paradox, calibrates it for three economies (US, EU27, Romania), extends the model with endogenous task-productivity γ(α), and generates the manuscript, figures, and audit materials from a single source of truth (`metrics.json` + `metrics_v3.json`).
 
-- Propositions 1–4 with formal proofs (Appendix A)
+- Propositions 1–4 with formal proofs (Appendix A) — scalar γ baseline
 - Fix A / Fix B production-primitive nesting (Appendix B)
 - Open-economy Bhaduri–Marglin closure (closed vs open, wage-led vs profit-led)
 - SNA 2025 treatment of resident Consumption of Fixed Capital
 - Three regimes: Expansion · Paradox window · Joint Contraction
+- **v2.2 extension (§4.4 + Appendix C):** endogenous γ(α) task continuum with 4 fitted forms (Linear, Exponential, Power Law, Logistic) calibrated on 5 anchors from 4 published AI-productivity studies; 4 new propositions (5*–8C) — social output/consumption peaks, three-threshold ordering α_J* ≤ α* ≤ α_firm, static open-economy social optimum γ(α^opt) = γ_C + m_M·p_AI/c_k with three-case closed form, exact two-term L_D = L_J + L_NX impact-demand loss decomposition, and first-best Pigouvian τ_AI*. Three-country calibration confirms a universal corner α^opt = 0 under current cloud-import dependencies.
 
 ## Reproducibility
 
@@ -29,13 +30,17 @@ A reproducible pipeline that derives a two-threshold open-economy accounting ide
 # From v2/ directory
 
 # 1. Install deps
-pip install numpy matplotlib pytest jinja2 pymupdf
+pip install numpy scipy matplotlib pytest jinja2 pymupdf
 
-# 2. Run 273-test suite
+# 2. Run full 307-test suite (273 v2.0 + 34 v2.2 endogenous-γ tests)
 python3 -m pytest tests/ --cache-clear -q
 
 # 3. Full build pipeline (metrics → figures → PDFs → QA gate)
 bash scripts/build_all.sh
+
+# 4. (v2.2) Regenerate endogenous-γ metrics + figures
+python3 src/calibration_v3.py   # writes metrics_v3.json
+python3 src/plots_v3.py         # writes figures/fig7.png, fig8.png, fig9.png
 ```
 
 CI runs this on every push (`.github/workflows/ci.yml`).
@@ -44,23 +49,29 @@ CI runs this on every push (`.github/workflows/ci.yml`).
 
 ```
 v2/
-├── metrics.json                          # single source of truth for all numbers
+├── metrics.json                          # v2.0 source of truth (scalar γ)
+├── metrics_v3.json                       # v2.2 endogenous-γ(α) calibration (US/EU27/RO)
 ├── src/
 │   ├── model_v2.py                       # core model + Bhaduri-Marglin closure
 │   ├── calibration_IO.py                 # Input-Output-based calibration (US/EU27/RO)
 │   ├── empirical_bridge.py               # Cui/Noy/Peng/Dell'Acqua productivity studies
 │   ├── export_metrics.py                 # computes metrics.json
 │   ├── render_docs.py                    # Jinja2 renderer (strict undefined)
-│   └── plots_v2.py                       # 6 publication figures (Okabe-Ito, STIX Two)
-├── tests/                                # 273 pytest tests
+│   ├── plots_v2.py                       # 6 v2.0 publication figures
+│   ├── model_v3.py                       # (v2.2) endogenous γ(α): 4 functional forms + α_J*, α*, α_firm, α^opt
+│   ├── onet_calibration.py               # (v2.2) 5-anchor empirical fit + bootstrap CI
+│   ├── calibration_v3.py                 # (v2.2) three-country calibration → metrics_v3.json
+│   └── plots_v3.py                       # (v2.2) 3 new figures (fig7 fit, fig8 paradox, fig9 Romania)
+├── tests/                                # 307 pytest tests (273 v2.0 + 34 v2.2)
 ├── paper/
-│   ├── roke-manuscript.pdf               # ROKE manuscript (18 pages)
-│   ├── manual-pedagogic-ro-v2.pdf        # Romanian pedagogical manual (32 pages)
+│   ├── roke-manuscript.pdf               # ROKE v2.0 manuscript (18 pages, historical)
+│   ├── roke-manuscript-v2.2.md/.pdf      # v2.2 manuscript (33 pages) with §4.4 + Appendix C
+│   ├── manual-pedagogic-ro-v2.pdf        # Romanian pedagogical manual (36 pages, incl. Capitol 9)
 │   ├── exec-brief.pdf                    # Executive brief (6 pages)
 │   ├── mihai-proof-audit-packet.pdf      # Independent audit packet (5 pages)
 │   └── templates/                        # Jinja2 sources
-├── figures/                              # 6 generated PNGs
-├── derivation.md                         # full mathematical derivation
+├── figures/                              # 9 generated PNGs (6 v2.0 + 3 v2.2)
+├── derivation.md                         # full mathematical derivation (v2.0)
 ├── scripts/build_all.sh                  # one-shot build + QA gate
 └── .github/workflows/ci.yml              # CI pipeline
 ```
@@ -75,7 +86,7 @@ v2/
 
 ## AI-use disclosure
 
-The intellectual framework originates in the author's book *The Centaur Economy* (Tornoreanu 2026) and prior SSRN v1.0 (April 2026). Large-language-model tools were used instrumentally during v2.0 preparation: Claude (Anthropic) for software implementation under author specifications, with independent audit via ChatGPT (OpenAI) and Gemini (Google) across four MoE review cycles covering citation accuracy, numerical consistency with `metrics.json`, and mathematical rigor. The author directed every design decision, verified all derivations against primary sources, and takes full scholarly responsibility.
+The intellectual framework originates in the author's book *The Centaur Economy* (Tornoreanu 2026) and prior SSRN v1.0 (April 2026). Large-language-model tools were used instrumentally during preparation: Claude (Anthropic) for software implementation under author specifications, with independent audit via ChatGPT (OpenAI) and Gemini (Google) across four MoE review cycles for v2.0 (citation accuracy, numerical consistency with `metrics.json`, mathematical rigor) and a further eight MoE 015 Heavy rounds for the v2.2 endogenous γ(α) extension (Section 4.4 + Appendix C) covering derivative formulas, static-scope qualifications, policy-channel framing, and manuscript consistency. The author directed every design decision, verified all derivations against primary sources, and takes full scholarly responsibility.
 
 ## Licensing
 

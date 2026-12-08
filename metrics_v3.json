@@ -3,8 +3,8 @@
     "day": "v3.0 Day 7",
     "description": "US/EU27/Romania calibration under endogenous γ(α)",
     "gamma_form": "A Linear (fit to 5 empirical anchors)",
-    "gamma_max": 2.3813,
-    "gamma_min": 0.1,
+    "gamma_max": 2.4106,
+    "gamma_min": 0.2139,
     "n_anchors": 5,
     "comparison": "v2.0 constant γ=1.0 as reference"
   },
@@ -22,23 +22,23 @@
       },
       "exogenous_thresholds": {
         "gamma_Y_N": 0.925,
-        "gamma_C": 3.2833,
+        "gamma_C": 3.2833333333333337,
         "gamma_C_open": 4.5333
       },
       "endogenous_v3_adoption_thresholds": {
         "alpha_J_star": 0.0,
-        "alpha_star": 0.6384,
-        "alpha_firm": 0.8247,
+        "alpha_star": 0.6763,
+        "alpha_firm": 0.8697,
         "alpha_opt_social": 0.0
       },
       "gaps": {
-        "market_failure_gap": 0.1863,
-        "prudence_gap": 0.6384,
-        "social_vs_firm_gap": 0.8247
+        "market_failure_gap": 0.1935,
+        "prudence_gap": 0.6763,
+        "social_vs_firm_gap": 0.8697
       },
       "beta_safe": {
         "gamma_max_2.5": 0.4709,
-        "gamma_max_2.38_empirical": 0.4968
+        "gamma_max_2.41_empirical": 0.4904
       }
     },
     "EU27": {
@@ -54,23 +54,23 @@
       },
       "exogenous_thresholds": {
         "gamma_Y_N": 1.025,
-        "gamma_C": 3.4208,
-        "gamma_C_open": 5.5041
+        "gamma_C": 3.420833333333334,
+        "gamma_C_open": 5.5042
       },
       "endogenous_v3_adoption_thresholds": {
         "alpha_J_star": 0.0,
-        "alpha_star": 0.5945,
-        "alpha_firm": 0.8247,
+        "alpha_star": 0.6308,
+        "alpha_firm": 0.8697,
         "alpha_opt_social": 0.0
       },
       "gaps": {
-        "market_failure_gap": 0.2301,
-        "prudence_gap": 0.5945,
-        "social_vs_firm_gap": 0.8247
+        "market_failure_gap": 0.239,
+        "prudence_gap": 0.6308,
+        "social_vs_firm_gap": 0.8697
       },
       "beta_safe": {
         "gamma_max_2.5": 0.5009,
-        "gamma_max_2.38_empirical": 0.5268
+        "gamma_max_2.41_empirical": 0.5204
       }
     },
     "RO": {
@@ -87,22 +87,22 @@
       "exogenous_thresholds": {
         "gamma_Y_N": 1.075,
         "gamma_C": 3.095,
-        "gamma_C_open": 5.595
+        "gamma_C_open": 5.095
       },
       "endogenous_v3_adoption_thresholds": {
         "alpha_J_star": 0.0,
-        "alpha_star": 0.5726,
-        "alpha_firm": 0.8247,
+        "alpha_star": 0.608,
+        "alpha_firm": 0.8697,
         "alpha_opt_social": 0.0
       },
       "gaps": {
-        "market_failure_gap": 0.2521,
-        "prudence_gap": 0.5726,
-        "social_vs_firm_gap": 0.8247
+        "market_failure_gap": 0.2618,
+        "prudence_gap": 0.608,
+        "social_vs_firm_gap": 0.8697
       },
       "beta_safe": {
-        "gamma_max_2.5": 0.5167,
-        "gamma_max_2.38_empirical": 0.5426
+        "gamma_max_2.5": 0.4487,
+        "gamma_max_2.41_empirical": 0.4711
       }
     }
   }

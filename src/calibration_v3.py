@@ -25,29 +25,40 @@ from onet_calibration import anchor_arrays, fit_linear
 # v2.0 cross-country calibration (from metrics.json)
 # ────────────────────────────────────────────────────────────────────
 
+# MoE 015 B5 fix: Romania MPCs were hardcoded as US values (c_k=0.12). v2.0 Table 1
+# canonical Romania has c_ell=0.60, c_AI=0.35, c_k=0.15. Also compute gamma_C from
+# primitives (not hardcoded) so this bug cannot recur.
 COUNTRIES = {
     "US": {
         "name": "United States",
         "omega_L": 0.20, "omega_K": 0.35, "m_M": 0.30, "m_D": 0.15,
         "m": 0.45, "beta": 0.30, "p_AI": 0.50,
         "c_ell": 0.55, "c_AI": 0.30, "c_k": 0.12,
-        "gamma_Y_N": 0.925, "gamma_C": 3.2833,
+        "gamma_Y_N": 0.925,  # computed: (1-β) + m·p_AI = 0.70 + 0.225 = 0.925
     },
     "EU27": {
         "name": "European Union (EU27)",
         "omega_L": 0.15, "omega_K": 0.20, "m_M": 0.50, "m_D": 0.15,
         "m": 0.65, "beta": 0.30, "p_AI": 0.50,
         "c_ell": 0.55, "c_AI": 0.30, "c_k": 0.12,
-        "gamma_Y_N": 1.025, "gamma_C": 3.4208,
+        "gamma_Y_N": 1.025,
     },
     "RO": {
         "name": "Romania",
         "omega_L": 0.12, "omega_K": 0.13, "m_M": 0.60, "m_D": 0.15,
         "m": 0.75, "beta": 0.30, "p_AI": 0.50,
-        "c_ell": 0.55, "c_AI": 0.30, "c_k": 0.12,
-        "gamma_Y_N": 1.075, "gamma_C": 3.095,
+        "c_ell": 0.60, "c_AI": 0.35, "c_k": 0.15,  # Romania canonical MPCs (v2.0 Table 1)
+        "gamma_Y_N": 1.075,
     },
 }
+
+
+def compute_gamma_C(c: dict) -> float:
+    """γ_C computed from primitives per v2.0 formula (no hardcoding)."""
+    return (
+        c["c_ell"] * (1 - c["beta"])
+        - (c["omega_L"] * (c["c_AI"] - c["c_k"]) - c["m"] * c["c_k"]) * c["p_AI"]
+    ) / c["c_k"]
 
 
 def gamma_C_open(c: dict) -> float:
@@ -90,6 +101,8 @@ def run_calibration():
     }
 
     for code, c in COUNTRIES.items():
+        # Compute gamma_C from primitives (B5 fix — no more hardcoded Romania=3.095 with US MPCs)
+        c["gamma_C"] = compute_gamma_C(c)
         aS = alpha_star(gf, c["gamma_Y_N"])
         aJ = alpha_J_star(gf, c["gamma_C"])
         aF = alpha_firm(gf, c["p_AI"])
@@ -175,7 +188,7 @@ def compare_v2_vs_v3(results: dict) -> str:
         if e["alpha_J_star"] == 0:
             lines.append(f"  • {code}: α_J* = 0 (corner — consumption falls from first adoption)")
         if e["alpha_opt_social"] == 0:
-            lines.append(f"  • {code}: α_opt = 0 (BM-realized social optimum is zero adoption)")
+            lines.append(f"  • {code}: α_opt = 0 (impact-demand social optimum is zero adoption)")
     lines.append("")
     return "\n".join(lines)
 
