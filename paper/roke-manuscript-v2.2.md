@@ -308,7 +308,7 @@ For US at γ_max = 2.5 (stylized): **L_J = 0.2140 (58.8%) + L_NX = 0.1500 (41.2%
 
 The US remains consumption-larger, while EU27 and Romania are leakage-larger under the updated empirical calibration — reflecting their higher m_M (0.50 and 0.60 respectively, vs. US 0.30).
 
-**Policy implication**: the larger loss-share channel **differs by country**: consumption-MPC asymmetry in the US, foreign leakage in EU27 and Romania. The loss shares characterize channel magnitudes only. They do not translate into a welfare ranking of policy instruments — one-percentage-point shifts in β and in m_M (reallocated to domestic capital) produce nearly identical impact-demand gains per $W_0 \alpha$ at the current private adoption rate (e.g., for the US, $\approx$0.0055 from Δβ = +0.01 versus $\approx$0.0056 from Δm_M = −0.01; for Romania, $\approx$0.0060 versus $\approx$0.00575), with the ordering occasionally reversing the one suggested by loss shares. The channels available to policy are:
+**Policy implication**: the larger loss-share channel **differs by country**: consumption-MPC asymmetry in the US, foreign leakage in EU27 and Romania. The loss shares characterize channel magnitudes only. They do not translate into a welfare ranking of policy instruments — one-percentage-point shifts in β and in m_M (reallocated to domestic capital) produce nearly identical impact-demand gains per $W_0 \alpha$ at the current private adoption rate (e.g., for the US, $\approx 0.0055$ from Δβ = +0.01 versus $\approx 0.0056$ from Δm_M = −0.01; for Romania, $\approx 0.0060$ versus $\approx 0.00575$), with the ordering occasionally reversing the one suggested by loss shares. The channels available to policy are:
 
 1. **$\beta\uparrow$ (short-run labor reinstatement)** — a one-unit increase in β lowers γ_C by $c_\ell/c_k$ (equivalently, a one-percentage-point increase in β lowers γ_C by $0.01 \cdot c_\ell/c_k$), attacking the MPC-asymmetry channel
 2. **$m_M\downarrow$ (sovereign cloud / CHIPS-equivalent policies)** — reallocating one unit of m_M to domestic capital (so m = m_M + m_D and the leakage term both fall) lowers γ_{C,open} by $p_{AI}(1 + 1/c_k)$ (equivalently, by $0.01 \cdot p_{AI}(1 + 1/c_k)$ per percentage point), attacking the leakage channel
@@ -742,7 +742,7 @@ With γ_C = 3.2833, γ_Y,N = 0.925, c_k = 0.12, m_M = 0.30, p_AI = 0.50, $\alpha
 - $L_J = 0.12 \cdot [(3.2833 - 2.5) \cdot 1 + (2/2)(1 - 0)] = 0.12 \cdot (0.7833 + 1.0) = 0.12 \cdot 1.7833 = 0.2140$
   - MPC-redistribution: $0.12 \cdot (3.2833 - 0.925) \cdot 1 = 0.2830$
   - Net-output component: $0.12 \cdot L_Y = 0.12 \cdot (-0.575) = -0.0690$ (net output actually **expanded** here)
-  - Sum: $0.2830 - 0.0690 = 0.2140$ \checkmark
+  - Sum: $0.2830 - 0.0690 = 0.2140$ (consistency check passes)
 - $L_{NX} = 1 \cdot 0.30 \cdot 0.50 \cdot 1 = 0.1500$
 - **Total $L_D = 0.3640$ units of $w_0 L_0$**
 
@@ -753,7 +753,7 @@ With γ_C = 3.2833, γ_Y,N = 0.925, c_k = 0.12, m_M = 0.30, p_AI = 0.50, $\alpha
 
 ### Policy implication
 
-Consumption-MPC externality (58.8%) is the **larger** contributor to US impact-demand loss; foreign leakage contributes 41.2%. The loss shares describe channel magnitudes only and do not translate into a welfare ranking of instruments: at the current US private adoption rate, a one-percentage-point increase in β and a one-percentage-point reduction in m_M (reallocated to domestic capital) yield impact-demand gains per $W_0 \alpha$ of $\approx$0.0055 and $\approx$0.0056 respectively — nearly identical, and the second slightly larger despite the smaller loss-share of leakage. The channels available to policy are:
+Consumption-MPC externality (58.8%) is the **larger** contributor to US impact-demand loss; foreign leakage contributes 41.2%. The loss shares describe channel magnitudes only and do not translate into a welfare ranking of instruments: at the current US private adoption rate, a one-percentage-point increase in β and a one-percentage-point reduction in m_M (reallocated to domestic capital) yield impact-demand gains per $W_0 \alpha$ of $\approx 0.0055$ and $\approx 0.0056$ respectively — nearly identical, and the second slightly larger despite the smaller loss-share of leakage. The channels available to policy are:
 
 1. **$\beta\uparrow$ (short-run labor reinstatement)** — a one-unit increase in β lowers γ_C by $c_\ell/c_k$ (equivalently, $0.01 \cdot c_\ell/c_k$ per percentage point), attacking the MPC-asymmetry channel
 2. **$m_M\downarrow$ (sovereign cloud)** — reallocating one unit of m_M to domestic capital (so m = m_M + m_D and the leakage term both fall) lowers γ_{C,open} by $p_{AI}(1 + 1/c_k)$ (equivalently, $0.01 \cdot p_{AI}(1 + 1/c_k)$ per percentage point), attacking the leakage channel

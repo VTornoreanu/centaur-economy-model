@@ -22,10 +22,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy scipy sympy matplotlib jinja2 pytest PyMuPDF
 
-      - name: Install LaTeX + pandoc + poppler-utils
+      - name: Install LaTeX + pandoc + poppler-utils + extra math fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended texlive-fonts-extra fonts-stix poppler-utils
+          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-latex-extra texlive-plain-generic fonts-stix fonts-lmodern poppler-utils
 
       - name: Regenerate metrics.json (strict JSON)
         run: python src/export_metrics.py
