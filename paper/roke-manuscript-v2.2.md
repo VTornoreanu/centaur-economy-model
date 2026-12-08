@@ -230,7 +230,7 @@ This section extends the framework by allowing γ to depend on α through a **ta
 
 Let x $\in$ [0, 1] index tasks in descending order of AI productivity advantage, with task-level AI productivity γ(x) in wage units. Let f(x) be the task-weight density. Firms rationally adopt AI on tasks x $\in$ [0, α] (cheapest-to-replace first).
 
-Rather than specify f(x) empirically (which would require micro-data on task-level wage shares), we adopt the **wage-bill quantile reparameterization** (per the Hardy–Littlewood decreasing rearrangement): let u $\in$ [0, 1] be the pre-AI wage-bill quantile. Under this reparameterization, f(u) $\equiv$ 1 holds exactly without loss of generality — heterogeneous task weights are absorbed into the curvature of the rearranged γ̃(u). The adoption parameter α is then literally the fraction of pre-AI wage bill displaced, which coincides with v2.0's N = w₀·α·L₀ scaling for homogeneous-wage tasks.
+Rather than specify f(x) empirically (which would require micro-data on task-level wage shares), we adopt the **wage-bill quantile reparameterization** (per the Hardy–Littlewood decreasing rearrangement): let u $\in$ [0, 1] be the pre-AI wage-bill quantile. Under this reparameterization, f(u) $\equiv$ 1 holds exactly without loss of generality — heterogeneous task weights are absorbed into the curvature of the rearranged γ̃(u). The adoption parameter α is then literally the fraction of pre-AI wage bill displaced, which coincides with v2.0's N = $w_0 \alpha L_0$ scaling for homogeneous-wage tasks.
 
 We maintain v2.0's linear-task fixed-price aggregation assumption (consistent with Kaleckian Post-Keynesian tradition; Lavoie, 2014, Ch. 4), noting that Acemoglu and Restrepo's CES task aggregator with σ < $\infty$ would introduce task complementarity and is left as a robustness check.
 
@@ -248,9 +248,9 @@ The marginal productivity γ(α) is strictly decreasing in α (by the task-order
 
 **Proposition 5*** (nonparametric; proof in Appendix C.1): Under continuous and strictly decreasing γ(x) with γ(0) > γ_Y,N > γ(1), there exists a unique α* $\in$ (0, 1) satisfying γ(α*) = γ_Y,N. Potential net output Y_N(α) attains its global maximum at α*.
 
-**Proposition 6*** (nonparametric, clamped; proof in Appendix C.2): The social consumption optimum α_J* = clip(γ⁻¹(γ_C), 0, 1) is strictly less than α* whenever γ_C > γ_Y,N and both roots are interior. If γ_C $\ge$ γ(0) the clamp binds at 0 (consumption falls from the first unit of adoption).
+**Proposition 6*** (nonparametric, clamped; proof in Appendix C.2): The social consumption optimum α_J* = clip($\gamma^{-1}$(γ_C), 0, 1) is strictly less than α* whenever γ_C > γ_Y,N and both roots are interior. If γ_C $\ge$ γ(0) the clamp binds at 0 (consumption falls from the first unit of adoption).
 
-**Proposition 7*** (three-threshold ordering; proof in Appendix C.3): Define the private equilibrium adoption α_firm = clip(γ⁻¹(p_AI), 0, 1). Under the standard condition γ_C > γ_Y,N > p_AI, the three thresholds are weakly ordered:
+**Proposition 7*** (three-threshold ordering; proof in Appendix C.3): Define the private equilibrium adoption α_firm = clip($\gamma^{-1}$(p_AI), 0, 1). Under the standard condition γ_C > γ_Y,N > p_AI, the three thresholds are weakly ordered:
 
 $$\alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}},$$
 
@@ -280,7 +280,7 @@ This extends Proposition 7* by adding the leakage-adjusted social optimum as the
 
 Table 4a (below) reports the four thresholds under the empirical γ(α) calibration for all three economies. Across all four functional forms the endpoint satisfies γ(0) < 2.784 (the display [2.41, 2.78] is a two-decimal approximation). Since each country's γ_C $\ge$ 3.095 > 2.784 > γ(0), the sign of $J'(\alpha) = w_0 L_0 c_k [\gamma(\alpha) - \gamma_C]$ is negative on (0,1], hence α_J* = 0. Similarly, γ_{C,open} $\ge$ 4.533 > γ(0), so $D_{\text{open}}'(\alpha) = w_0 L_0 c_k [\gamma(\alpha) - \gamma_{C,\text{open}}]$ is negative on (0,1], hence α^opt = 0. In every case the corner is derived from the derivative sign, not from an interior root. The static impact-demand social optimum is **zero AI adoption** given current cloud-import dependencies and MPC asymmetry.
 
-**Table 4a** — Cross-country adoption thresholds under empirical γ(α) (Form A fit, γ_max=2.411, γ_min=0.214). Romania uses its canonical v2.0 MPCs (c_ℓ=0.60, c_AI=0.35, c_k=0.15), distinct from US/EU27 (c_ℓ=0.55, c_AI=0.30, c_k=0.12). Values from `metrics_v3.json`; rounded from unrounded computations.
+**Table 4a** — Cross-country adoption thresholds under empirical γ(α) (Form A fit, γ_max=2.411, γ_min=0.214). Romania uses its canonical v2.0 MPCs ($c_\ell$=0.60, c_AI=0.35, c_k=0.15), distinct from US/EU27 ($c_\ell$=0.55, c_AI=0.30, c_k=0.12). Values from `metrics_v3.json`; rounded from unrounded computations.
 
 | Country | γ_Y,N | γ_C | γ_C,open | α_opt | α_J* | α* | α_firm | Market failure gap |
 |---|---|---|---|---|---|---|---|---|
@@ -298,7 +298,7 @@ $$L_D = L_J + L_{NX},$$
 
 where L_J is the consumption-MPC component (depending on c_k·$\int$[γ_C − γ(u)]du) and L_NX is the foreign-leakage component (m_M·p_AI·(α_firm − $\alpha^{\text{opt}}$)). 
 
-For US at γ_max = 2.5 (stylized): **L_J = 0.2140 (58.8%) + L_NX = 0.1500 (41.2%) = L_D = 0.3640**·w₀L₀. Under the empirical Form A fit (γ_max = 2.411, α_firm = 0.870), cross-country loss shares diverge:
+For US at γ_max = 2.5 (stylized): **L_J = 0.2140 (58.8%) + L_NX = 0.1500 (41.2%) = L_D = 0.3640**·$w_0 L_0$. Under the empirical Form A fit (γ_max = 2.411, α_firm = 0.870), cross-country loss shares diverge:
 
 | Country | L_J (consumption-MPC) | L_NX (leakage) | L_D total | Larger channel |
 |---|---|---|---|---|
@@ -308,7 +308,7 @@ For US at γ_max = 2.5 (stylized): **L_J = 0.2140 (58.8%) + L_NX = 0.1500 (41.2%
 
 The US remains consumption-larger, while EU27 and Romania are leakage-larger under the updated empirical calibration — reflecting their higher m_M (0.50 and 0.60 respectively, vs. US 0.30).
 
-**Policy implication**: the larger loss-share channel **differs by country**: consumption-MPC asymmetry in the US, foreign leakage in EU27 and Romania. The loss shares characterize channel magnitudes only. They do not translate into a welfare ranking of policy instruments — one-percentage-point shifts in β and in m_M (reallocated to domestic capital) produce nearly identical impact-demand gains per W₀α at the current private adoption rate (e.g., for the US, $\approx$0.0055 from Δβ = +0.01 versus $\approx$0.0056 from Δm_M = −0.01; for Romania, $\approx$0.0060 versus $\approx$0.00575), with the ordering occasionally reversing the one suggested by loss shares. The channels available to policy are:
+**Policy implication**: the larger loss-share channel **differs by country**: consumption-MPC asymmetry in the US, foreign leakage in EU27 and Romania. The loss shares characterize channel magnitudes only. They do not translate into a welfare ranking of policy instruments — one-percentage-point shifts in β and in m_M (reallocated to domestic capital) produce nearly identical impact-demand gains per $W_0 \alpha$ at the current private adoption rate (e.g., for the US, $\approx$0.0055 from Δβ = +0.01 versus $\approx$0.0056 from Δm_M = −0.01; for Romania, $\approx$0.0060 versus $\approx$0.00575), with the ordering occasionally reversing the one suggested by loss shares. The channels available to policy are:
 
 1. **$\beta\uparrow$ (short-run labor reinstatement)** — a one-unit increase in β lowers γ_C by $c_\ell/c_k$ (equivalently, a one-percentage-point increase in β lowers γ_C by $0.01 \cdot c_\ell/c_k$), attacking the MPC-asymmetry channel
 2. **$m_M\downarrow$ (sovereign cloud / CHIPS-equivalent policies)** — reallocating one unit of m_M to domestic capital (so m = m_M + m_D and the leakage term both fall) lowers γ_{C,open} by $p_{AI}(1 + 1/c_k)$ (equivalently, by $0.01 \cdot p_{AI}(1 + 1/c_k)$ per percentage point), attacking the leakage channel
@@ -317,7 +317,7 @@ The US remains consumption-larger, while EU27 and Romania are leakage-larger und
 
 A full policy-instrument ranking would require specifying feasible reallocations and their implementation costs, which is beyond the scope of this static exercise.
 
-**Policy threshold $\beta_{\text{safe}}$**: The reintegration rate at which a positive safe adoption window opens (γ_C(β) = γ_max) is $\beta_{\text{safe}}$. For US at γ_max = 2.5: **$\beta_{\text{safe}}$ = 0.471** (+17.1pp from baseline β = 0.30). For Romania at γ_max = 2.5: **$\beta_{\text{safe}}$ = 0.449** (+14.9pp; lower than US because Romania has lower c_ℓ/c_k = 4.00 vs. US 4.58 — a smaller MPC asymmetry to overcome). Across γ_max $\in$ [2.0, 3.0], $\beta_{\text{safe}}$ ranges in [36%, 58%] for US and [34%, 56%] for Romania.
+**Policy threshold $\beta_{\text{safe}}$**: The reintegration rate at which a positive safe adoption window opens (γ_C(β) = γ_max) is $\beta_{\text{safe}}$. For US at γ_max = 2.5: **$\beta_{\text{safe}}$ = 0.471** (+17.1pp from baseline β = 0.30). For Romania at γ_max = 2.5: **$\beta_{\text{safe}}$ = 0.449** (+14.9pp; lower than US because Romania has lower $c_\ell / c_k$ = 4.00 vs. US 4.58 — a smaller MPC asymmetry to overcome). Across γ_max $\in$ [2.0, 3.0], $\beta_{\text{safe}}$ ranges in [36%, 58%] for US and [34%, 56%] for Romania.
 
 **Proposition 8C** (first-best Pigouvian tax; proof in Appendix C.7): The tax τ_AI* that aligns private adoption with the social optimum is:
 
@@ -594,14 +594,14 @@ Empirical identification of $a$ via labor-productivity decomposition is a first-
 
 This appendix provides the formal proofs for Propositions 5*–8* introduced in Section 4.4. Throughout, we assume:
 
-- γ: [0, 1] $\to$ ℝ₊ is continuous and strictly decreasing (task-ordering convention)
+- γ: [0, 1] $\to$ $\mathbb{R}_+$ is continuous and strictly decreasing (task-ordering convention)
 - γ_Y,N, γ_C, p_AI > 0 are the thresholds defined in Section 4.1 (v2.0 notation preserved)
 - The wage-bill quantile reparameterization is in force: f(u) $\equiv$ 1 (Hardy–Littlewood decreasing rearrangement; proof in C.0)
 - Linear-task Kaleckian aggregation (CES extension deferred to robustness)
 
 ## C.0 Lemma (Hardy–Littlewood for f(u) $\equiv$ 1 WLOG)
 
-Let the original task space I have a wage-bill probability measure μ_W normalized to μ_W(I) = 1 (equivalently, w_i / W_0 is the wage-bill share of task i, with Σ w_i / W_0 = 1). Define the decreasing rearrangement γ̃: [0, 1] $\to$ ℝ₊ by:
+Let the original task space I have a wage-bill probability measure μ_W normalized to μ_W(I) = 1 (equivalently, w_i / W_0 is the wage-bill share of task i, with Σ w_i / W_0 = 1). Define the decreasing rearrangement γ̃: [0, 1] $\to$ $\mathbb{R}_+$ by:
 
 $$\tilde\gamma(u) := \inf\{g \geq 0 : \mu_W(\{i : \gamma_i > g\}) \leq u\}.$$
 
@@ -613,7 +613,7 @@ over measurable subsets A of total wage-bill share α. Under atomless μ_W, this
 
 **Proof**: Hardy, Littlewood & Pólya (1934, *Inequalities*, Cambridge University Press, Ch. X) decreasing rearrangement inequality applied to the pre-image wage-bill probability measure. See also Lieb & Loss (2001, *Analysis*, 2nd ed., AMS, Theorem 1.14) for a modern exposition in L^p framework.
 
-**Corollary**: In u-coordinates the task-weight density f(u) $\equiv$ 1. Macroscopic equations use N(α) = w₀ L₀ α (consistent with v2.0 N definition for atomic task weights).
+**Corollary**: In u-coordinates the task-weight density f(u) $\equiv$ 1. Macroscopic equations use N(α) = $w_0$ $L_0$ α (consistent with v2.0 N definition for atomic task weights).
 
 ## C.1 Proposition 5* — Social output peak
 
@@ -642,7 +642,7 @@ Therefore Y_N attains its unique interior maximum at α*. $\blacksquare$
 
 ## C.2 Proposition 6* — Social consumption peak (clamped)
 
-**Statement**: Define α_J* := clip(γ⁻¹(γ_C), 0, 1), where γ⁻¹ denotes the inverse of γ on its range [γ(1), γ(0)]. Under γ_C > γ_Y,N (standard; sufficient condition (1−β)(c_ℓ − c_k) > ω_L(c_AI − c_k)·p_AI from v2.0 Prop 1(1)), three mutually exclusive cases hold:
+**Statement**: Define α_J* := clip($\gamma^{-1}$(γ_C), 0, 1), where $\gamma^{-1}$ denotes the inverse of γ on its range [γ(1), γ(0)]. Under γ_C > γ_Y,N (standard; sufficient condition (1−β)($c_\ell$ − c_k) > ω_L(c_AI − c_k)·p_AI from v2.0 Prop 1(1)), three mutually exclusive cases hold:
 
 - **Case A (interior)**: γ(1) < γ_C < γ(0) $\implies$ α_J* $\in$ (0, 1) is the unique interior root of γ(α) = γ_C
 - **Case B (corner)**: γ_C $\ge$ γ(0) $\implies$ α_J* = 0 (consumption falls from the first unit adopted)
@@ -656,17 +656,17 @@ Since c_k > 0, the sign of dC/dα coincides with sign(γ(α) − γ_C). Apply IV
 
 **Corollary (Case A, prudence gap)**: If γ_C > γ_Y,N and both γ_C < γ(0) and γ_Y,N > γ(1) hold, then α_J* < α* strictly, and the prudence gap α* − α_J* > 0.
 
-**Proof**: γ⁻¹ is strictly decreasing. From γ_C > γ_Y,N: γ⁻¹(γ_C) < γ⁻¹(γ_Y,N), i.e., α_J* < α*. $\blacksquare$
+**Proof**: $\gamma^{-1}$ is strictly decreasing. From γ_C > γ_Y,N: $\gamma^{-1}$(γ_C) < $\gamma^{-1}$(γ_Y,N), i.e., α_J* < α*. $\blacksquare$
 
 ## C.3 Proposition 7* — Three-threshold ordering
 
-**Statement**: Define α_firm := clip(γ⁻¹(p_AI), 0, 1). Under γ_C > γ_Y,N > p_AI:
+**Statement**: Define α_firm := clip($\gamma^{-1}$(p_AI), 0, 1). Under γ_C > γ_Y,N > p_AI:
 
 $$\alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}},$$
 
 with strict inequalities whenever at least one corresponding root is interior.
 
-**Proof**: From the strict monotonicity of γ⁻¹ on the interior range (γ(1), γ(0)):
+**Proof**: From the strict monotonicity of $\gamma^{-1}$ on the interior range (γ(1), γ(0)):
 
 $$\gamma_C > \gamma_{Y,N} > p_{AI} \implies \gamma^{-1}(\gamma_C) < \gamma^{-1}(\gamma_{Y,N}) < \gamma^{-1}(p_{AI}).$$
 
@@ -688,7 +688,7 @@ We frame the objective as **static open-economy impact demand** D_open(α), coin
 
 $$D_{\text{open}}(\alpha) := J(\alpha) + I_a + NX(\alpha),$$
 
-where J(α) is static potential consumption (v2.0 §3), I_a is autonomous investment (constant in this limit), and NX(α) = −w₀·L₀·m_M·p_AI·α is net exports (negative; imports grow linearly with adoption).
+where J(α) is static potential consumption (v2.0 §3), I_a is autonomous investment (constant in this limit), and NX(α) = −$w_0 L_0 m_M p_{AI} \alpha$ is net exports (negative; imports grow linearly with adoption).
 
 **Statement**: Under C.0 setup, define γ_C,open := γ_C + m_M·p_AI/c_k. Then the maximizer $\alpha^{\text{opt}}$ of D_open(α) on [0,1] is given by the three cases:
 
@@ -708,7 +708,7 @@ Since γ(·) is strictly decreasing, dD_open/dα is strictly decreasing in α as
 
 $$\alpha^{\text{opt}} \leq \alpha_J^* \leq \alpha^* \leq \alpha_{\text{firm}}.$$
 
-**Proof**: By (C.4), γ_C,open = γ_C + m_M·p_AI/c_k > γ_C whenever m_M·p_AI/c_k > 0 (satisfied under standard conditions m_M > 0, p_AI > 0, c_k > 0). By strict monotonicity of γ⁻¹:
+**Proof**: By (C.4), γ_C,open = γ_C + m_M·p_AI/c_k > γ_C whenever m_M·p_AI/c_k > 0 (satisfied under standard conditions m_M > 0, p_AI > 0, c_k > 0). By strict monotonicity of $\gamma^{-1}$:
 
 $$\gamma^{-1}(\gamma_{C,\text{open}}) < \gamma^{-1}(\gamma_C) < \gamma^{-1}(\gamma_{Y,N}) < \gamma^{-1}(p_{AI}).$$
 
@@ -744,7 +744,7 @@ With γ_C = 3.2833, γ_Y,N = 0.925, c_k = 0.12, m_M = 0.30, p_AI = 0.50, $\alpha
   - Net-output component: $0.12 \cdot L_Y = 0.12 \cdot (-0.575) = -0.0690$ (net output actually **expanded** here)
   - Sum: $0.2830 - 0.0690 = 0.2140$ \checkmark
 - $L_{NX} = 1 \cdot 0.30 \cdot 0.50 \cdot 1 = 0.1500$
-- **Total $L_D = 0.3640$ units of w₀L₀**
+- **Total $L_D = 0.3640$ units of $w_0 L_0$**
 
 **Share decomposition**:
 - Consumption (MPC-asymmetry) = 0.2140 / 0.3640 = **58.8%**
@@ -753,7 +753,7 @@ With γ_C = 3.2833, γ_Y,N = 0.925, c_k = 0.12, m_M = 0.30, p_AI = 0.50, $\alpha
 
 ### Policy implication
 
-Consumption-MPC externality (58.8%) is the **larger** contributor to US impact-demand loss; foreign leakage contributes 41.2%. The loss shares describe channel magnitudes only and do not translate into a welfare ranking of instruments: at the current US private adoption rate, a one-percentage-point increase in β and a one-percentage-point reduction in m_M (reallocated to domestic capital) yield impact-demand gains per W₀α of $\approx$0.0055 and $\approx$0.0056 respectively — nearly identical, and the second slightly larger despite the smaller loss-share of leakage. The channels available to policy are:
+Consumption-MPC externality (58.8%) is the **larger** contributor to US impact-demand loss; foreign leakage contributes 41.2%. The loss shares describe channel magnitudes only and do not translate into a welfare ranking of instruments: at the current US private adoption rate, a one-percentage-point increase in β and a one-percentage-point reduction in m_M (reallocated to domestic capital) yield impact-demand gains per $W_0 \alpha$ of $\approx$0.0055 and $\approx$0.0056 respectively — nearly identical, and the second slightly larger despite the smaller loss-share of leakage. The channels available to policy are:
 
 1. **$\beta\uparrow$ (short-run labor reinstatement)** — a one-unit increase in β lowers γ_C by $c_\ell/c_k$ (equivalently, $0.01 \cdot c_\ell/c_k$ per percentage point), attacking the MPC-asymmetry channel
 2. **$m_M\downarrow$ (sovereign cloud)** — reallocating one unit of m_M to domestic capital (so m = m_M + m_D and the leakage term both fall) lowers γ_{C,open} by $p_{AI}(1 + 1/c_k)$ (equivalently, $0.01 \cdot p_{AI}(1 + 1/c_k)$ per percentage point), attacking the leakage channel
