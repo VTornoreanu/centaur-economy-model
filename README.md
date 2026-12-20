@@ -8,7 +8,7 @@
 
 Formal Post-Keynesian open-economy framework for **The AI Productivity Paradox**. Companion code and materials to SSRN 6631838 v2.3 (December 2026 revision).
 
-**Authors:** Virgil Tornoreanu (independent researcher, Timișoara) · Dr. Mihai Chiș (Faculty of Physics and Mathematics, West University of Timișoara) · Dr. Cristian Gabriel Bîzoi (Faculty of Economics and Business Administration, West University of Timișoara)
+**Authors:** Virgil Tornoreanu (independent researcher, Timișoara) · Dr. Mihai Chiș (Faculty of Informatics, West University of Timișoara) · Dr. Cristian Gabriel Bîzoi (Faculty of Economics and Business Administration, West University of Timișoara)
 
 - **Paper (SSRN):** [10.2139/ssrn.6631838](https://ssrn.com/abstract=6631838) — v2.3 live (extends the author team; adds §2.5 on prior work linking AI to aggregate demand; model and results unchanged from v2.2, which added §4.4 endogenous γ(α) + Appendix C)
 - **Software DOI (v2.0.0, latest release):** [10.5281/zenodo.24908407](https://doi.org/10.5281/zenodo.24908407)

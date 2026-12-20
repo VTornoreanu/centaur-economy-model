@@ -44,7 +44,7 @@ sansfont: "Helvetica Neue"
 {\fontsize{12}{14}\selectfont\textbf{Virgil Tornoreanu, BBA, MSc. DS \& BA}}\\
 {\fontsize{10}{12}\selectfont\textit{cercetător independent (Timișoara)}}\\[0.1in]
 {\fontsize{12}{14}\selectfont\textbf{Dr. Mihai Chiș}}\\
-{\fontsize{10}{12}\selectfont\textit{Facultatea de Fizică și Matematică, Universitatea de Vest din Timișoara}}\\[0.1in]
+{\fontsize{10}{12}\selectfont\textit{Facultatea de Informatică, Universitatea de Vest din Timișoara}}\\[0.1in]
 {\fontsize{12}{14}\selectfont\textbf{Dr. Cristian Gabriel Bîzoi}}\\
 {\fontsize{10}{12}\selectfont\textit{Facultatea de Economie și de Administrare a Afacerilor, Universitatea de Vest din Timișoara}}
 
@@ -102,7 +102,7 @@ Gradul de adopție a AI generativ în firmele americane a trecut recent de la 23
 
 Aceste cifre sunt \textit{microeconomice}. Ele descriu ce se întâmplă la nivelul firmei individuale sau al lucrătorului individual. Nu ne spun însă, direct, dacă agregatul macroeconomic al consumului crește sau scade într-o economie în care 20\% din munca din firme este deja augmentată de AI, iar costul operațional al AI este divizat într-un \textit{simplex} de trei canale: muncă locală ($\omega_L$), capital local ($\omega_K$) și intermediar importat ($m$, care la rândul lui se descompune în $m_M$ consum intermediar și $m_D$ amortizarea capitalului străin).
 
-Lucrarea pe care o însoțește acest manual are trei autori: Virgil Tornoreanu (cadrul teoretic, modelul, codul), Dr. Mihai Chiș, Facultatea de Fizică și Matematică a Universității de Vest din Timișoara (verificarea formală a propozițiilor și a demonstrațiilor) și Dr. Cristian Gabriel Bîzoi, Facultatea de Economie și de Administrare a Afacerilor a aceleiași universități (calibrarea empirică pentru România).
+Lucrarea pe care o însoțește acest manual are trei autori: Virgil Tornoreanu (cadrul teoretic, modelul, codul), Dr. Mihai Chiș, Facultatea de Informatică a Universității de Vest din Timișoara (verificarea formală a propozițiilor și a demonstrațiilor) și Dr. Cristian Gabriel Bîzoi, Facultatea de Economie și de Administrare a Afacerilor a aceleiași universități (calibrarea empirică pentru România).
 
 \clearpage
 
@@ -582,7 +582,7 @@ Calibrarea empirică pentru România intră în același pipeline: extracția di
 
 \begin{enumerate}
 \item \textbf{Virgil Tornoreanu} (autor corespondent) --- cercetător independent, Timișoara; cadrul teoretic, modelul, codul, calibrarea de bază și redactarea.
-\item \textbf{Dr. Mihai Chiș} --- Facultatea de Fizică și Matematică, Universitatea de Vest din Timișoara; verificarea formală a propozițiilor și a demonstrațiilor.
+\item \textbf{Dr. Mihai Chiș} --- Facultatea de Informatică, Universitatea de Vest din Timișoara; verificarea formală a propozițiilor și a demonstrațiilor.
 \item \textbf{Dr. Cristian Gabriel Bîzoi} --- Facultatea de Economie și de Administrare a Afacerilor, Universitatea de Vest din Timișoara; calibrarea empirică pentru România.
 \end{enumerate}
 
