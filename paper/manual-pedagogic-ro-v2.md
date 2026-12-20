@@ -44,13 +44,11 @@ sansfont: "Helvetica Neue"
 {\fontsize{12}{14}\selectfont\textbf{Virgil Tornoreanu, BBA, MSc. DS \& BA}}\\
 {\fontsize{10}{12}\selectfont\textit{cercetător independent (Timișoara)}}\\[0.1in]
 {\fontsize{12}{14}\selectfont\textbf{Dr. Mihai Chiș}}\\
-{\fontsize{10}{12}\selectfont\textit{Facultatea de Matematică, Universitatea de Vest din Timișoara}}\\[0.1in]
-{\fontsize{12}{14}\selectfont\textbf{[Economist UVT]}}\\
-{\fontsize{10}{12}\selectfont\textit{Facultatea de Economie și de Administrare a Afacerilor --- UVT}}
+{\fontsize{10}{12}\selectfont\textit{Facultatea de Matematică, Universitatea de Vest din Timișoara}}
 
 \vfill
 
-{\fontsize{10}{12}\selectfont\color{cengagewarmgray}Decembrie 2026 --- Versiune de pre-selecție coautor}
+{\fontsize{10}{12}\selectfont\color{cengagewarmgray}Decembrie 2026}
 
 \end{center}
 
@@ -61,7 +59,7 @@ sansfont: "Helvetica Neue"
 {\footnotesize\color{cengagewarmgray}
 Acest manual însoțește lucrarea de cercetare \textit{The AI Productivity Paradox: An Open-Economy Framework for Measuring Transition-Period Demand Risk}.
 
-Toate numerele cantitative provin din implementarea reproductibilă publicată la \texttt{AI-Consumption-Model/v2} și sunt generate automat din \texttt{metrics.json} prin pipeline-ul Jinja2 descris în Secțiunea 8.2.
+Toate numerele cantitative provin din implementarea reproductibilă publicată la \texttt{AI-Consumption-Model/v2} și sunt generate automat din \texttt{metrics.json} prin pipeline-ul Jinja2 descris în Secțiunea 8.1.
 
 Licență: MIT. © 2026 Virgil Tornoreanu \& Mihai Chiș (Universitatea de Vest din Timișoara).
 }
@@ -74,10 +72,10 @@ Licență: MIT. © 2026 Virgil Tornoreanu \& Mihai Chiș (Universitatea de Vest 
 \clearpage
 \pagenumbering{arabic}
 
-\chapteropener{Prefață}{0}{Pentru cititorul-colaborator}
+\chapteropener{Prefață}{0}{Pentru cititor}
 
 \begin{objectives}
-\textbf{Scopul acestui manual.} Ești invitat să citești aceste pagini ca viitor \textit{coautor} al unei lucrări de macroeconomie aplicată. Textul este scris deliberat pentru un economist atent la detalii empirice, dar care nu a lucrat încă în mod explicit cu descompunerea costului AI în canale (muncă, capital, intermediar). Îți va lua aproximativ 90 de minute să-l parcurgi integral; dacă, la final, aspectele descrise în Capitolul 8 (Oportunități de coautorat FEAA-UVT) rezonează cu agenda ta de cercetare, poți deschide o conversație directă cu echipa (coordonate la pagina 2).
+\textbf{Scopul acestui manual.} Aceste pagini explică, pas cu pas, modelul din lucrarea \textit{The AI Productivity Paradox} (SSRN 6631838). Textul este scris pentru un cititor atent la detalii empirice, care nu a lucrat încă în mod explicit cu descompunerea costului AI în canale (muncă, capital, intermediar). Parcurgerea integrală durează aproximativ 90 de minute.
 \end{objectives}
 
 \section*{Cui se adresează acest manual}
@@ -88,21 +86,21 @@ Textul vizează trei tipuri de cititor:
 
 2. \textbf{Cercetătorul tânăr} care caută o agendă empirică concretă pe economia românească. Vei găsi la Capitolul 6 o \textit{punte empirică} cu două canale distincte (Canal A: înlocuire autonomă, Canal B: augmentare + consolidare), care deschide șase întrebări de cercetare testabile pe datele INS SUT 2022 și Eurostat FIGARO 2022.
 
-3. \textbf{Potențialul coautor FEAA-UVT} (destinatarul principal al acestei versiuni). Capitolul 8 descrie explicit un volum de muncă echivalent cu aproximativ 160 de ore --- o contribuție substanțială dar bine delimitată --- centrată pe extracția NACE-J63 din Eurostat FIGARO 2022 pentru România și pe interpretarea instituțională a decalajului $m_M = 0.60$ (dependența ridicată de servicii cloud importate).
+3. \textbf{Economistul aplicat sau analistul de politici publice} interesat de dependența României de servicii cloud importate. Calibrarea provizorie $m_M = 0.60$ și validarea ei pe datele Eurostat FIGARO 2022 (sectorul NACE-J63) sunt discutate în Capitolele 5 și 6.
 
 \section*{Cum este structurat manualul}
 
-Fiecare capitol începe cu o listă de obiective (\textit{Ce vei învăța în acest capitol}) și se încheie cu o secțiune de \textit{Exerciții} care verifică înțelegerea. Trei tipuri de casete punctează textul: \textit{Intuiție} (interpretarea economică a unui rezultat tehnic), \textit{De reținut} (puncte critice pentru continuitate), și \textit{Deschidere empirică} (întrebări de cercetare pe care împreună le-am putea adresa).
+Fiecare capitol începe cu o listă de obiective (\textit{Ce vei învăța în acest capitol}) și se încheie cu o secțiune de \textit{Exerciții} care verifică înțelegerea. Trei tipuri de casete punctează textul: \textit{Intuiție} (interpretarea economică a unui rezultat tehnic), \textit{De reținut} (puncte critice pentru continuitate), și \textit{Deschidere empirică} (întrebări de cercetare încă deschise).
 
 Toate numerele canonice din acest manual (praguri $\gamma_{Y,N} = 0.925$, $\gamma_C = 3.2833$, lățime paradox $2.3583$, elasticitate $\partial\gamma_C/\partial p_{AI} = +0.15$ pentru calibrarea SUA) sunt generate automat din codul sursă prin pipeline-ul descris în Capitolul 8. Dacă re-execuți \texttt{python3 src/export\_metrics.py \&\& bash scripts/build\_all.sh}, PDF-ul pe care îl ții în mână se reconstruiește identic.
 
-\section*{De ce acum, și de ce această echipă}
+\section*{De ce acum}
 
 Gradul de adopție a AI generativ în firmele americane a trecut recent de la 23\% (august 2023) la aproximativ 42\% (noiembrie 2026, surse: US Census BTOS, McKinsey State of AI 2026). Cui, Demirer, Jaffe și colab. (2025, \textit{Management Science}) documentează un \textit{speedup factor} mediu de 1.26 pentru 26.08\% dintre sarcinile cognitive expuse, cu o eroare standard de 10.3 puncte procentuale; Dell'Acqua, McFowland și colab. (2026, \textit{Organization Science}) raportează o reducere de 19 puncte procentuale pe \textit{jagged frontier} pentru sarcini complexe neomogene.
 
 Aceste cifre sunt \textit{microeconomice}. Ele descriu ce se întâmplă la nivelul firmei individuale sau al lucrătorului individual. Nu ne spun însă, direct, dacă agregatul macroeconomic al consumului crește sau scade într-o economie în care 20\% din munca din firme este deja augmentată de AI, iar costul operațional al AI este divizat într-un \textit{simplex} de trei canale: muncă locală ($\omega_L$), capital local ($\omega_K$) și intermediar importat ($m$, care la rândul lui se descompune în $m_M$ consum intermediar și $m_D$ amortizarea capitalului străin).
 
-Dr. Mihai Chiș (Facultatea de Matematică UVT) a confirmat coautoratul pentru partea matematică (propozițiile 1--4, pachetul de audit disponibil separat). Căutăm al treilea coautor --- un economist FEAA-UVT --- pentru calibrarea empirică a României și pentru interpretarea instituțională a deschiderii pe canalul $m_M$.
+Lucrarea pe care o însoțește acest manual are trei autori: Virgil Tornoreanu (cadrul teoretic, modelul, codul), Dr. Mihai Chiș, Facultatea de Matematică a Universității de Vest din Timișoara (verificarea formală a propozițiilor și a demonstrațiilor) și Dr. Cristian Gabriel Bîzoi, Facultatea de Economie și de Administrare a Afacerilor a aceleiași universități (calibrarea empirică pentru România).
 
 \clearpage
 
@@ -127,7 +125,7 @@ Introducem acum AI. O proporție $\alpha \in [0,1]$ din forța de muncă este \t
 
 Costul $p_{AI}$ nu este omogen. El se descompune într-un \textit{simplex} închis de patru canale:
 $$\omega_L + \omega_K + m_M + m_D = 1, \qquad \omega_L, \omega_K, m_M, m_D \geq 0$$
-unde $\omega_L$ este plata către muncă locală (ingineri AI, operatori, prompt engineers), $\omega_K$ este plata către capitalul local (servere pe teritoriul național, centre de date pe plan intern), $m_M$ este importul de servicii intermediare (cloud OpenAI/Anthropic/Google), iar $m_D$ este amortizarea capitalului străin încorporat în aceste servicii. Această descompunere este \textit{novă} în literatură și apare prima dată în Tornoreanu, Chiș și [Economist UVT] (2026).
+unde $\omega_L$ este plata către muncă locală (ingineri AI, operatori, prompt engineers), $\omega_K$ este plata către capitalul local (servere pe teritoriul național, centre de date pe plan intern), $m_M$ este importul de servicii intermediare (cloud OpenAI/Anthropic/Google), iar $m_D$ este amortizarea capitalului străin încorporat în aceste servicii. Această descompunere este \textit{novă} în literatură și apare prima dată în Tornoreanu, Chiș și Bîzoi (2026).
 
 \begin{intuitie}
 Pentru SUA, calibrarea de referință estimează $(\omega_L, \omega_K, m_M, m_D) = (0.20, 0.35, 0.30, 0.15)$. Aproape jumătate din costul total al AI (35 cenți din dolar) se întoarce ca remunerație a capitalului intern: investiții în servere, cipuri, centre de date pe teritoriul SUA. Pentru România, estimarea noastră preliminară este $(0.12, 0.13, 0.60, 0.15)$: 60 de cenți din leul cheltuit pe un token GPT pleacă direct către cloud-ul extern ca intermediar, iar doar 13 cenți hrănesc capitalul autohton. Diferența nu este marginală --- este structurală, și e ceea ce face ca pragul paradoxului să arate radical diferit pentru România față de SUA.
@@ -172,7 +170,7 @@ Cauza structurală este descompunerea simplexului. România are $m_M = 0.60$ (im
 
 Restul manualului construiește, capitol cu capitol, infrastructura matematică și empirică necesară pentru a calibra România riguros. Capitolul 2 așază fundamentele contabilității naționale sub standardul SNA 2025 (reviziuit recent pentru tratamentul datelor și al IA ca activ necorporal). Capitolul 3 derivează formal descompunerea $\omega_L + \omega_K + m_M + m_D = 1$ și pragurile asociate. Capitolul 4 închide modelul cu identitatea Bhaduri--Marglin pentru o economie \textit{deschisă} (tratament care este novă în literatura post-Keynesiană).
 
-Capitolul 5 prezintă calibrările comparative US / UE27 / RO. Capitolul 6 descrie puntea empirică bi-canal (Canal A autonomous replacement / Canal B augmentation-driven consolidation). Capitolul 7 cuantifică politicile publice. Capitolul 8 schițează explicit agenda de coautorat pentru extracția FIGARO NACE-J63 pe România.
+Capitolul 5 prezintă calibrările comparative US / UE27 / RO. Capitolul 6 descrie puntea empirică bi-canal (Canal A autonomous replacement / Canal B augmentation-driven consolidation). Capitolul 7 cuantifică politicile publice. Capitolul 8 descrie pipeline-ul reproductibil din care sunt generate toate numerele.
 
 \section{1.5 Exerciții de verificare}
 
@@ -201,7 +199,7 @@ Sistemul de Conturi Naționale (System of National Accounts, SNA) a fost actuali
 3. \textbf{Factor cost vs. market price.} Pentru calibrarea elasticităților, lucrarea folosește exclusiv măsuri la factor cost. Taxele indirecte nete pe produse (TVA, accize) sunt excluse din cota muncii $s$. Pentru România, acest ajustament reduce $s$ de la $0.52$ (market price) la $0.48$ (factor cost, date Eurostat \texttt{nama\_10\_gdp}).
 
 \begin{atentie}
-\textbf{Punct critic pentru coautorul econometrist.} Dacă extragi date FIGARO pentru România, asigură-te că folosești matricea \texttt{T\_NFC} (Non-Financial Corporations, factor cost), nu \texttt{T\_FM} (final market price). Diferența de 4 puncte procentuale în $s$ se propagă neliniar în pragul $\gamma_{Y,N}$: pentru România, trecerea de la $s = 0.52$ la $s = 0.48$ modifică pragul cu aproximativ $+0.08$. Este o diferență suficient de mare pentru a inversa semnul regimului.
+\textbf{Punct critic pentru calibrare.} Dacă extragi date FIGARO pentru România, asigură-te că folosești matricea \texttt{T\_NFC} (Non-Financial Corporations, factor cost), nu \texttt{T\_FM} (final market price). Diferența de 4 puncte procentuale în $s$ se propagă neliniar în pragul $\gamma_{Y,N}$: pentru România, trecerea de la $s = 0.52$ la $s = 0.48$ modifică pragul cu aproximativ $+0.08$. Este o diferență suficient de mare pentru a inversa semnul regimului.
 \end{atentie}
 
 \section{2.2 Identitatea veniturilor post-AI}
@@ -430,7 +428,7 @@ Regim la $\gamma=1$ & \textbf{Paradox} & \textbf{Contracție} & \textbf{Joint Co
 \textbf{România.} Cazul cel mai sever. $\gamma_{Y,G}^{RO} = 1.000$ coincide cu $\gamma$ observat empiric. Nu există nicio marjă de siguranță. Orice șoc negativ marginal (reducere a $\gamma$ cu $\epsilon$) plasează economia în contracție brutală.
 
 \begin{atentie}
-\textbf{Robustețea calibrării.} Numerele de mai sus se bazează pe cote structurale empirice (Eurostat \texttt{nama\_10\_gdp} pentru $s$, estimări literatură pentru simplexul $\omega$). Pentru coautorul econometrist: refacerea calibrării cu matricea FIGARO T\_NFC NACE-J63 pentru 2022 este aproape sigur să deplaseze cel puțin $\omega_K^{RO}$ cu 2-4 puncte procentuale. Această recalibrare este Prioritate \#1 în agenda WP1 (vezi Capitolul 8).
+\textbf{Robustețea calibrării.} Numerele de mai sus se bazează pe cote structurale empirice (Eurostat \texttt{nama\_10\_gdp} pentru $s$, estimări literatură pentru simplexul $\omega$). Refacerea calibrării cu matricea FIGARO T\_NFC NACE-J63 pentru 2022 este aproape sigur să deplaseze cel puțin $\omega_K^{RO}$ cu 2-4 puncte procentuale. Această recalibrare este prioritatea empirică a lucrării.
 \end{atentie}
 
 \section{5.3 De ce diverge \texorpdfstring{$\omega_L$}{omega\_L} derivat din NACE de \texorpdfstring{$\omega_L$}{omega\_L} macro}
@@ -443,7 +441,7 @@ De ce? Două motive:
 
 2. \textbf{Granularitate.} Macro-$\omega_L$ se referă specific la ingineri AI care operează modele. NACE-$\omega_L$ include orice serviciu J63 (inclusiv consultanță IT clasică, nelegată de AI).
 
-Reconcilierea celor două metode este una dintre contribuțiile deschise în WP1 (Capitolul 8).
+Reconcilierea celor două metode este una dintre sarcinile empirice deschise ale lucrării.
 
 \section{5.4 Exerciții}
 
@@ -500,7 +498,7 @@ Niciuna nu este plauzibilă empiric: $c_\ell / c_k = 4.58$ pentru SUA, iar rata 
 \textit{Deschidere empirică.} Agenda noastră pentru România, pe orizontul 2027-2028, este triplă:
 \begin{enumerate}
 \item \textbf{Calibrarea $q^{RO}$ și $\alpha_B^{RO}$} prin micro-studii pe un eșantion de 200 firme de outsourcing IT din Timișoara / București / Cluj (parteneriat cu ANIS --- Asociația Patronală a Industriei de Software și Servicii).
-\item \textbf{Extracția $\omega_L^{RO}$, $\omega_K^{RO}$ din FIGARO 2022} pentru NACE-J63, reconciliat cu INS SUT 2022. Aceasta este contribuția deschisă în WP1.
+\item \textbf{Extracția $\omega_L^{RO}$, $\omega_K^{RO}$ din FIGARO 2022} pentru NACE-J63, reconciliat cu INS SUT 2022. Aceasta este sarcina empirică principală încă deschisă.
 \item \textbf{Identificarea $\beta^{RO}$} prin follow-up longitudinal la 24 luni, folosind date ANOFM pentru fluxul ocupațional și INS \texttt{lmps} pentru profile de reconversie.
 \end{enumerate}
 \end{quote}
@@ -558,23 +556,13 @@ Pentru România (în ipoteza unui CHIPS Act românesc de \euro 5 mld pe 5 ani), 
 
 \clearpage
 
-\chapteropener{Capitolul 8}{8}{Oportunități de coautorat FEAA-UVT --- WP1}
+\chapteropener{Capitolul 8}{8}{Pipeline-ul reproductibil și autorii lucrării}
 
 \begin{objectives}
-Acest capitol prezintă explicit volumul și compensația pentru contribuția coautorului econometrist FEAA-UVT. Scop: oferi o imagine clară a ceea ce îți propunem, înainte de prima conversație directă.
+Acest capitol arată cum sunt generate numerele din manual direct din cod și cine sunt autorii lucrării pe care o însoțește.
 \end{objectives}
 
-\section{8.1 Volum estimat și livrabile}
-
-Contribuția coautorului se structurează în jurul unui pachet de lucru WP1 cu trei livrabile distincte, totalizând aproximativ 160 de ore de muncă efectivă pe un orizont de 8 săptămâni (februarie--martie 2027):
-
-\begin{itemize}
-\item \textbf{WP1.a (60 ore):} Extracția NACE-J63 din Eurostat FIGARO 2022 pentru România și reconcilierea cu INS SUT 2022. Produs: un fișier Python \texttt{src/figaro\_extraction\_ro.py} testabil, un tabel de calibrare (matricea $(\omega_L, \omega_K, m_M, m_D)^{RO}$) și o notă tehnică de 4-6 pagini.
-\item \textbf{WP1.b (50 ore):} Interpretarea instituțională a decalajului $m_M = 0.60$ pentru România --- identificarea celor 10 mari consumatori de cloud importat, structura contractelor, dependențe strategice. Sursa: interviuri scurte cu 15-20 firme + analiză de documente publice (ONRC, bursă).
-\item \textbf{WP1.c (50 ore):} Secțiunea empirică (Capitolul 5 al lucrării principale) --- redactare integrată cu echipa, cu focus pe interpretarea calibrării RO și pe implicațiile de politică publică pentru Guvern / Comisia Europeană.
-\end{itemize}
-
-\section{8.2 Pipeline-ul reproductibil}
+\section{8.1 Pipeline-ul reproductibil}
 
 Toate numerele canonice folosite în manual sunt generate automat printr-un pipeline Jinja2 + pytest care elimină derivul între cod și text. Fluxul este:
 
@@ -586,44 +574,15 @@ Toate numerele canonice folosite în manual sunt generate automat printr-un pipe
 \item \texttt{python3 -m pytest tests/ -q} --- rulează 272+ teste de consistență (analitic vs. finite-diff, derivare vs. prose, PDF gold-file).
 \end{enumerate}
 
-Pentru coautorul econometrist: contribuția ta va fi integrată în același pipeline. Codul de extracție FIGARO va fi \texttt{src/figaro\_extraction\_ro.py}, testat cu \texttt{tests/test\_figaro\_ro.py}, iar rezultatele vor alimenta \texttt{metrics.json} prin structura \texttt{cross\_country\_IO}. Zero manipulare manuală a numerelor.
+Calibrarea empirică pentru România intră în același pipeline: extracția din Eurostat FIGARO alimentează \texttt{metrics.json} prin structura \texttt{cross\_country\_IO}, fără manipulare manuală a numerelor.
 
-\section{8.3 Atribuire și poziționare pe lucrare}
-
-Pentru lucrare, ordinea coautorilor este:
+\section{8.2 Autorii lucrării}
 
 \begin{enumerate}
-\item \textbf{Virgil Tornoreanu} (first author, corresponding) --- cercetător independent, Timișoara.
-\item \textbf{Dr. Mihai Chiș} (second author) --- Facultatea de Matematică UVT, coordonator Olimpiada Internațională de Matematică; contribuție: derivarea și verificarea propozițiilor matematice.
-\item \textbf{[Economist UVT]} (third author) --- Facultatea de Economie și de Administrare a Afacerilor UVT; contribuție: WP1.a--c de mai sus.
+\item \textbf{Virgil Tornoreanu} (autor corespondent) --- cercetător independent, Timișoara; cadrul teoretic, modelul, codul, calibrarea de bază și redactarea.
+\item \textbf{Dr. Mihai Chiș} --- Facultatea de Matematică, Universitatea de Vest din Timișoara; verificarea formală a propozițiilor și a demonstrațiilor.
+\item \textbf{Dr. Cristian Gabriel Bîzoi} --- Facultatea de Economie și de Administrare a Afacerilor, Universitatea de Vest din Timișoara; calibrarea empirică pentru România.
 \end{enumerate}
-
-Pentru manualul pedagogic de față (destinat publicării separate în rețeaua academică românească pe parcursul 2027), ordinea este identică, iar partajarea redevențelor urmează regulile standard CMM (Romanian Mathematical Society).
-
-\section{8.4 FIGURI DE INTEGRARE --- sarcină de evaluare}
-
-Ca parte a dialogului inițial, îți propunem o sarcină de evaluare scurtă (estimată 4-8 ore), care are două roluri: (a) să te familiarizezi cu pipeline-ul nostru; (b) să ne ajute pe toți trei să calibrăm compatibilitatea de stil de lucru înainte de a formaliza angajamentul WP1.
-
-\begin{quote}
-\textbf{Sarcina FIGARO (candidate task).}
-
-\noindent\textit{Context.} Fișierul \texttt{src/figaro\_extraction.py} conține în prezent o extracție preliminară pentru US și EU27 bazată pe estimări literatură. Pentru România, structura este populată cu valori provizorii $(\omega_L, \omega_K, m_M, m_D)^{RO} = (0.12, 0.13, 0.60, 0.15)$ care necesită validare pe baza FIGARO 2022.
-
-\noindent\textit{Cerinta.} Download FIGARO \texttt{naio\_10\_fcp} pentru 2022, sector J63 (servicii IT), pentru România. Extrage matricea de input și calculează cele patru cote $(\omega_L^{RO}, \omega_K^{RO}, m_M^{RO}, m_D^{RO})$ astfel încât suma lor să fie exact 1. Compară cu valorile provizorii. Discută diferențele în 1-2 paragrafe.
-
-\noindent\textit{Livrabil.} Un notebook Jupyter (\texttt{figaro\_ro\_candidate.ipynb}) sau un script Python (\texttt{figaro\_ro\_candidate.py}) de aproximativ 100-150 linii, însoțit de o notă tehnică de maxim o pagină. Poți trimite rezultatul la \texttt{virgil@tornoreanu.ro} cu o copie la profesorul Chiș.
-\end{quote}
-
-\section{8.5 Contact}
-
-Pentru întrebări despre pachet, calibrare sau pipeline:
-
-\begin{itemize}
-\item \textbf{Virgil Tornoreanu} --- \texttt{virgil@tornoreanu.ro} (coordinare principală);
-\item \textbf{Dr. Mihai Chiș} --- UVT, Facultatea de Matematică (coordonat prin Virgil în această etapă).
-\end{itemize}
-
-Preferăm o primă conversație față în față la Facultatea de Economie UVT (campus Timișoara, sala a cadrului didactic al tău). Alocare estimată: 60 minute, agenda: (i) prezentarea lucrării și a WP1, (ii) discuția sarcinii FIGARO, (iii) întrebări. Dacă agenda ta îți permite, propun intervalul 8-15 ianuarie 2027. Pentru programare, scrie-mi direct.
 
 \clearpage
 
