@@ -5,7 +5,7 @@ author: |
   | *Independent researcher, Timișoara, Romania*
   |
   | Dr. Mihai Chiș
-  | *Faculty of Mathematics, West University of Timișoara, Romania*
+  | *Faculty of Physics and Mathematics, West University of Timișoara, Romania*
   |
   | Dr. Cristian Gabriel Bîzoi
   | *Faculty of Economics and Business Administration, West University of Timișoara, Romania*
