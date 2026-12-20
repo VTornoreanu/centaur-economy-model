@@ -44,7 +44,9 @@ sansfont: "Helvetica Neue"
 {\fontsize{12}{14}\selectfont\textbf{Virgil Tornoreanu, BBA, MSc. DS \& BA}}\\
 {\fontsize{10}{12}\selectfont\textit{cercetător independent (Timișoara)}}\\[0.1in]
 {\fontsize{12}{14}\selectfont\textbf{Dr. Mihai Chiș}}\\
-{\fontsize{10}{12}\selectfont\textit{Facultatea de Matematică, Universitatea de Vest din Timișoara}}
+{\fontsize{10}{12}\selectfont\textit{Facultatea de Matematică, Universitatea de Vest din Timișoara}}\\[0.1in]
+{\fontsize{12}{14}\selectfont\textbf{Dr. Cristian Gabriel Bîzoi}}\\
+{\fontsize{10}{12}\selectfont\textit{Facultatea de Economie și de Administrare a Afacerilor, Universitatea de Vest din Timișoara}}
 
 \vfill
 
@@ -61,7 +63,7 @@ Acest manual însoțește lucrarea de cercetare \textit{The AI Productivity Para
 
 Toate numerele cantitative provin din implementarea reproductibilă publicată la \texttt{AI-Consumption-Model/v2} și sunt generate automat din \texttt{metrics.json} prin pipeline-ul Jinja2 descris în Secțiunea 8.1.
 
-Licență: MIT. © 2026 Virgil Tornoreanu \& Mihai Chiș (Universitatea de Vest din Timișoara).
+Licență: MIT. © 2026 Virgil Tornoreanu, Mihai Chiș și Cristian Gabriel Bîzoi.
 }
 \vspace*{\fill}
 
