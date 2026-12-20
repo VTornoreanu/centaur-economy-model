@@ -25,7 +25,7 @@ python3 src/render_docs.py
 echo ""
 echo "=== Step 4/5: Compile PDFs ==="
 cd paper
-for md in exec-brief.md manuscript-v2.0.md manuscript-v2.2.md ssrn-v2-cover.md ssrn-v2.2-cover.md ssrn-upload-guide-en.md; do
+for md in exec-brief.md manuscript-v2.0.md manuscript-v2.2.md manuscript-v2.3.md ssrn-v2-cover.md ssrn-v2.2-cover.md ssrn-upload-guide-en.md; do
     if [[ -f "$md" ]]; then
         pdf="${md%.md}.pdf"
         echo "  Compiling $md → $pdf"
@@ -63,6 +63,7 @@ paper_dir = Path("paper")
 failed = []
 for pdf_name, max_pages in [("exec-brief.pdf", 8), ("manuscript-v2.0.pdf", 30),
                              ("manuscript-v2.2.pdf", 40),
+                             ("manuscript-v2.3.pdf", 42),
                              ("ssrn-v2-cover.pdf", 4),
                              ("ssrn-v2.pdf", 28),
                              ("ssrn-v2.2-cover.pdf", 4),
