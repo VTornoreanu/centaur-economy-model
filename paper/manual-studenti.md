@@ -30,7 +30,7 @@ header-includes:
 
 # Cuvânt înainte
 
-Acest manual explică, în limbaj simplu, modelul matematic construit în prima săptămână pentru lucrarea "AI-Consumption Threshold" — o lucrare academică (pe care o pregătim pentru *Review of Keynesian Economics*). Modelul încearcă să răspundă la o întrebare mare:
+Acest manual explică, în limbaj simplu, modelul matematic construit în prima săptămână pentru lucrarea "AI-Consumption Threshold" — o lucrare academică. Modelul încearcă să răspundă la o întrebare mare:
 
 > **Dacă inteligența artificială înlocuiește muncitori, iar firmele produc mai mult cu costuri mai mici, de ce ar fi asta un lucru rău pentru economie?**
 
@@ -557,7 +557,7 @@ Acest manual acoperă doar Săptămâna 1. În următoarele săptămâni:
 
 - **Săptămâna 5:** Publicare pe SSRN și arXiv. Trimitem la 2–3 economiști pentru feedback.
 
-- **Săptămâna 6:** Revizuire finală. **Submisie la *Review of Keynesian Economics*.**
+- **Săptămâna 6:** Revizuire finală. **Submisie la revistă.**
 
 ---
 

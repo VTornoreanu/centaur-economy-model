@@ -77,8 +77,6 @@ Manualul folosește calibrarea \textit{pedagogică} pentru claritate didactică;
 
 \textbf{Status Săptămâna 2, Decembrie 2026:} Manualul este \textbf{înghețat} până în Săptămâna 5 după errata pass. Modificări substanțiale vor fi aplicate doar după ce modelul academic este finalizat și validat extern. Numerele din acest manual sunt corecte pentru cazul pedagogic nested; pentru cifrele oficiale ale lucrării academice, consultați \texttt{metrics.json} generat de \texttt{src/export\_metrics.py}.
 
-\textbf{Target journal:} \textit{Review of Keynesian Economics}.
-
 \textbf{Pre-requisite:} Noțiuni de bază despre PIB, consum, derivată, procent.
 
 \vspace{0.3in}
@@ -127,7 +125,7 @@ Pentru contact: \href{mailto:contact@centaureconomy.com}{contact@centaureconomy.
 
 \chapteropener{Prefață}{0}{Cuvânt înainte}
 
-Acest manual explică, în limbaj simplu, modelul matematic construit în prima săptămână pentru lucrarea \textit{AI-Consumption Threshold} — o lucrare academică pe care o pregătim pentru \textit{Review of Keynesian Economics}. Modelul încearcă să răspundă la o întrebare mare:
+Acest manual explică, în limbaj simplu, modelul matematic construit în prima săptămână pentru lucrarea \textit{AI-Consumption Threshold} — o lucrare academică. Modelul încearcă să răspundă la o întrebare mare:
 
 \begin{quote}
 \color{cengageteal}\textbf{Dacă inteligența artificială înlocuiește muncitori, iar firmele produc mai mult cu costuri mai mici, de ce ar fi asta un lucru rău pentru economie?}
@@ -894,7 +892,7 @@ Acest manual acoperă doar Săptămâna 1. În următoarele săptămâni:
     \item \textbf{Săptămâna 3:} Punte cu date empirice. Luăm studii empirice (Humlum, Noy–Zhang, Peng, Dell'Acqua, Cui) și le traducem în intervale pentru $\gamma$.
     \item \textbf{Săptămâna 4:} Integrăm 10+ citații-cheie din literatura clasică post-keynesiană (Kaldor, Kalecki, Bhaduri, Marglin). Extindem manuscrisul la 20 pagini.
     \item \textbf{Săptămâna 5:} Publicare pe SSRN și arXiv. Trimitem la 2--3 economiști pentru feedback.
-    \item \textbf{Săptămâna 6:} Revizuire finală. \textbf{Submisie la \textit{Review of Keynesian Economics}.}
+    \item \textbf{Săptămâna 6:} Revizuire finală. \textbf{Submisie la revistă.}
 \end{itemize}
 
 \vspace{0.5in}
