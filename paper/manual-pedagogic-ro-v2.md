@@ -59,7 +59,7 @@ sansfont: "Helvetica Neue"
 \thispagestyle{empty}
 \vspace*{\fill}
 {\footnotesize\color{cengagewarmgray}
-Acest manual însoțește lucrarea de cercetare \textit{The AI Productivity Paradox: An Open-Economy Framework for Measuring Transition-Period Demand Risk} (țintă de publicare: \textit{Review of Keynesian Economics}, februarie 2027).
+Acest manual însoțește lucrarea de cercetare \textit{The AI Productivity Paradox: An Open-Economy Framework for Measuring Transition-Period Demand Risk}.
 
 Toate numerele cantitative provin din implementarea reproductibilă publicată la \texttt{AI-Consumption-Model/v2} și sunt generate automat din \texttt{metrics.json} prin pipeline-ul Jinja2 descris în Secțiunea 8.2.
 
@@ -102,7 +102,7 @@ Gradul de adopție a AI generativ în firmele americane a trecut recent de la 23
 
 Aceste cifre sunt \textit{microeconomice}. Ele descriu ce se întâmplă la nivelul firmei individuale sau al lucrătorului individual. Nu ne spun însă, direct, dacă agregatul macroeconomic al consumului crește sau scade într-o economie în care 20\% din munca din firme este deja augmentată de AI, iar costul operațional al AI este divizat într-un \textit{simplex} de trei canale: muncă locală ($\omega_L$), capital local ($\omega_K$) și intermediar importat ($m$, care la rândul lui se descompune în $m_M$ consum intermediar și $m_D$ amortizarea capitalului străin).
 
-Lucrarea țintește \textit{Review of Keynesian Economics} (februarie 2027). Dr. Mihai Chiș (Facultatea de Matematică UVT) a confirmat coautoratul pentru partea matematică (propozițiile 1--4, pachetul de audit disponibil separat). Căutăm al treilea coautor --- un economist FEAA-UVT --- pentru calibrarea empirică a României și pentru interpretarea instituțională a deschiderii pe canalul $m_M$.
+Dr. Mihai Chiș (Facultatea de Matematică UVT) a confirmat coautoratul pentru partea matematică (propozițiile 1--4, pachetul de audit disponibil separat). Căutăm al treilea coautor --- un economist FEAA-UVT --- pentru calibrarea empirică a României și pentru interpretarea instituțională a deschiderii pe canalul $m_M$.
 
 \clearpage
 
@@ -590,7 +590,7 @@ Pentru coautorul econometrist: contribuția ta va fi integrată în același pip
 
 \section{8.3 Atribuire și poziționare pe lucrare}
 
-Pentru lucrarea țintită la \textit{Review of Keynesian Economics} (decizie editorială așteptată pentru mai 2027), ordinea coautorilor este:
+Pentru lucrare, ordinea coautorilor este:
 
 \begin{enumerate}
 \item \textbf{Virgil Tornoreanu} (first author, corresponding) --- cercetător independent, Timișoara.
