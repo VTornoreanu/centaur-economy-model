@@ -494,7 +494,7 @@ $$\gamma_C^{FixA} = 3.3083 + (1.6667 - 1) \cdot 0.70 = 3.3083 + 0.4667 = 3.775$$
 
 Baseline $\gamma = 1$ sits below $\gamma_{Y,N}^{FixA} = 1.42$ — **in Fix A, the economy is in Joint Contraction at $\gamma = 1$** (both $\bar Y_N$ and $C$ fall). The choice between Fix A and Fix B is thus economically consequential and must be defended by the production primitive, not left ambiguous. The **sign boundary** $\gamma_{Y,N}^a = 1$ occurs at $a^* = (1 - m p_{AI})/(1-\beta) = (1 - 0.25)/0.70 = 1.0714$. Measuring the true marginal output loss per non-reinstated worker is therefore a **first-order empirical priority** (Week 3 work package).
 
-ROKE main text uses Fix B as benchmark; Fix A reported as robustness for completeness.
+The main text uses Fix B as benchmark; Fix A reported as robustness for completeness.
 
 ---
 
@@ -549,7 +549,7 @@ $$\psi_{\text{pessimistic}} = 0.30 \cdot 0.85 \cdot 0.50 \cdot 0.80 = 0.102$$
 
 The model baseline $\gamma = 1.0$ sits **ABOVE** the realistic realized range for **all four studies** at central scaling. Even Peng/Copilot (the most AI-amenable domain, software engineering) reaches only $\gamma = 0.672$ at **optimistic** scaling.
 
-**Three implications for ROKE interpretation:**
+**Three implications for interpretation:**
 
 1. **Baseline $\gamma = 1.0$ is an upper-bound illustrative scenario, not a central empirical projection.** The paper's paradox claim is STRENGTHENED under realistic lower $\gamma$: lower $\gamma$ places the economy deeper into the joint-contraction and unprofitable-adoption regions.
 

@@ -43,7 +43,7 @@ plt.rcParams.update({
     "mathtext.fontset": "cm",
 })
 
-# Okabe-Ito colorblind-safe palette (ROKE B&W print safe)
+# Okabe-Ito colorblind-safe palette (B&W print safe)
 OKABE_ITO = {
     "orange": "#E69F00",
     "sky_blue": "#56B4E9",

@@ -57,13 +57,12 @@ jobs:
           sed -i 's/monofont: "Menlo"/monofont: "DejaVu Sans Mono"/g' *.md
           sed -i 's/sansfont: "Helvetica Neue"/sansfont: "DejaVu Sans"/g' *.md
 
-      - name: Compile public PDFs (exec-brief, ROKE v2.0, ROKE v2.2, audit packet)
+      - name: Compile public PDFs (exec-brief, manuscript v2.0, manuscript v2.2)
         run: |
           cd paper
           pandoc exec-brief.md -o exec-brief.pdf --pdf-engine=xelatex
-          pandoc roke-manuscript.md -o roke-manuscript.pdf --pdf-engine=xelatex
-          pandoc roke-manuscript-v2.2.md -o roke-manuscript-v2.2.pdf --pdf-engine=xelatex
-          pandoc mihai-proof-audit-packet.md -o mihai-proof-audit-packet.pdf --pdf-engine=xelatex
+          pandoc manuscript-v2.0.md -o manuscript-v2.0.pdf --pdf-engine=xelatex
+          pandoc manuscript-v2.2.md -o manuscript-v2.2.pdf --pdf-engine=xelatex
 
       - name: Run pytest (307 tests — skip private-file gates not applicable to public CI)
         run: python -m pytest tests/ --cache-clear -q -k "not ssrn_v2_upload_gate"
@@ -74,9 +73,8 @@ jobs:
           import fitz
           import sys
           failed = []
-          for pdf in ['paper/exec-brief.pdf', 'paper/roke-manuscript.pdf',
-                      'paper/roke-manuscript-v2.2.pdf',
-                      'paper/mihai-proof-audit-packet.pdf']:
+          for pdf in ['paper/exec-brief.pdf', 'paper/manuscript-v2.0.pdf',
+                      'paper/manuscript-v2.2.pdf']:
               doc = fitz.open(pdf)
               total = sum(page.get_text().count(chr(0xFFFD)) + page.get_text().count(chr(0xFFFF))
                           for page in doc)
@@ -94,9 +92,8 @@ jobs:
           name: build-artifacts
           path: |
             paper/exec-brief.pdf
-            paper/roke-manuscript.pdf
-            paper/roke-manuscript-v2.2.pdf
-            paper/mihai-proof-audit-packet.pdf
+            paper/manuscript-v2.0.pdf
+            paper/manuscript-v2.2.pdf
             metrics.json
             metrics_v3.json
           retention-days: 30

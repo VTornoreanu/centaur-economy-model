@@ -43,8 +43,8 @@ sansfont: "Helvetica Neue"
 
 {\fontsize{12}{14}\selectfont\textbf{Virgil Tornoreanu, BBA, MSc. DS \& BA}}\\
 {\fontsize{10}{12}\selectfont\textit{cercetător independent (Timișoara)}}\\[0.1in]
-{\fontsize{12}{14}\selectfont\textbf{Prof. dr. Mihai Chiș}}\\
-{\fontsize{10}{12}\selectfont\textit{Facultatea de Informatică, Universitatea de Vest din Timișoara}}\\[0.1in]
+{\fontsize{12}{14}\selectfont\textbf{Dr. Mihai Chiș}}\\
+{\fontsize{10}{12}\selectfont\textit{Facultatea de Matematică, Universitatea de Vest din Timișoara}}\\[0.1in]
 {\fontsize{12}{14}\selectfont\textbf{[Economist UVT]}}\\
 {\fontsize{10}{12}\selectfont\textit{Facultatea de Economie și de Administrare a Afacerilor --- UVT}}
 
@@ -102,7 +102,7 @@ Gradul de adopție a AI generativ în firmele americane a trecut recent de la 23
 
 Aceste cifre sunt \textit{microeconomice}. Ele descriu ce se întâmplă la nivelul firmei individuale sau al lucrătorului individual. Nu ne spun însă, direct, dacă agregatul macroeconomic al consumului crește sau scade într-o economie în care 20\% din munca din firme este deja augmentată de AI, iar costul operațional al AI este divizat într-un \textit{simplex} de trei canale: muncă locală ($\omega_L$), capital local ($\omega_K$) și intermediar importat ($m$, care la rândul lui se descompune în $m_M$ consum intermediar și $m_D$ amortizarea capitalului străin).
 
-Lucrarea țintește \textit{Review of Keynesian Economics} (februarie 2027). Prof. dr. Mihai Chiș (Facultatea de Informatică UVT) a confirmat coautoratul pentru partea matematică (propozițiile 1--4, pachetul de audit disponibil separat). Căutăm al treilea coautor --- un economist FEAA-UVT --- pentru calibrarea empirică a României și pentru interpretarea instituțională a deschiderii pe canalul $m_M$.
+Lucrarea țintește \textit{Review of Keynesian Economics} (februarie 2027). Dr. Mihai Chiș (Facultatea de Matematică UVT) a confirmat coautoratul pentru partea matematică (propozițiile 1--4, pachetul de audit disponibil separat). Căutăm al treilea coautor --- un economist FEAA-UVT --- pentru calibrarea empirică a României și pentru interpretarea instituțională a deschiderii pe canalul $m_M$.
 
 \clearpage
 
@@ -594,7 +594,7 @@ Pentru lucrarea țintită la \textit{Review of Keynesian Economics} (decizie edi
 
 \begin{enumerate}
 \item \textbf{Virgil Tornoreanu} (first author, corresponding) --- cercetător independent, Timișoara.
-\item \textbf{Prof. dr. Mihai Chiș} (second author) --- Facultatea de Informatică UVT, coordonator Olimpiada Internațională de Matematică; contribuție: derivarea și verificarea propozițiilor matematice.
+\item \textbf{Dr. Mihai Chiș} (second author) --- Facultatea de Matematică UVT, coordonator Olimpiada Internațională de Matematică; contribuție: derivarea și verificarea propozițiilor matematice.
 \item \textbf{[Economist UVT]} (third author) --- Facultatea de Economie și de Administrare a Afacerilor UVT; contribuție: WP1.a--c de mai sus.
 \end{enumerate}
 
@@ -620,7 +620,7 @@ Pentru întrebări despre pachet, calibrare sau pipeline:
 
 \begin{itemize}
 \item \textbf{Virgil Tornoreanu} --- \texttt{virgil@tornoreanu.ro} (coordinare principală);
-\item \textbf{Prof. dr. Mihai Chiș} --- UVT, Facultatea de Informatică (coordonat prin Virgil în această etapă).
+\item \textbf{Dr. Mihai Chiș} --- UVT, Facultatea de Matematică (coordonat prin Virgil în această etapă).
 \end{itemize}
 
 Preferăm o primă conversație față în față la Facultatea de Economie UVT (campus Timișoara, sala a cadrului didactic al tău). Alocare estimată: 60 minute, agenda: (i) prezentarea lucrării și a WP1, (ii) discuția sarcinii FIGARO, (iii) întrebări. Dacă agenda ta îți permite, propun intervalul 8-15 ianuarie 2027. Pentru programare, scrie-mi direct.

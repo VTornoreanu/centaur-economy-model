@@ -288,7 +288,7 @@ def gamma_C_for_country(country: CountryCalibration,
 
 
 def build_cross_country_table() -> dict:
-    """ROKE Table 2: cross-country empirical calibration + implied thresholds."""
+    """Table 2: cross-country empirical calibration + implied thresholds."""
     rows = {name: gamma_C_for_country(c) for name, c in ALL_COUNTRIES.items()}
     return {
         "table_title": (

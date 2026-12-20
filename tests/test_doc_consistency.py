@@ -273,35 +273,35 @@ def test_schema_version_current(metrics):
 
 
 # ============================================================================
-# 8. ROKE manuscript consistency (Week 5 Day 4)
+# 8. Manuscript consistency (Week 5 Day 4)
 # ============================================================================
 
 
 @pytest.fixture(scope="module")
-def roke_manuscript_text():
-    """Rendered ROKE manuscript (not the Jinja template)."""
-    p = ROOT / "paper" / "roke-manuscript.md"
+def manuscript_text():
+    """Rendered manuscript (not the Jinja template)."""
+    p = ROOT / "paper" / "manuscript-v2.0.md"
     if not p.exists():
-        pytest.skip("roke-manuscript.md not rendered yet")
+        pytest.skip("manuscript-v2.0.md not rendered yet")
     return p.read_text()
 
 
-def test_roke_manuscript_has_no_fabricated_anton_citation(roke_manuscript_text):
+def test_manuscript_has_no_fabricated_anton_citation(manuscript_text):
     """Must not cite the fabricated Anton-Boussios-Anton AER paper."""
-    assert "Anton, Boussios" not in roke_manuscript_text, (
-        "Fabricated Anton-Boussios citation leaked into ROKE manuscript"
+    assert "Anton, Boussios" not in manuscript_text, (
+        "Fabricated Anton-Boussios citation leaked into manuscript"
     )
 
 
-def test_roke_manuscript_has_no_bitdefender_IPO_claim(roke_manuscript_text):
+def test_manuscript_has_no_bitdefender_IPO_claim(manuscript_text):
     """Must not claim Bitdefender IPO in 2023 (factual error)."""
     for stale in ["Bitdefender IPO", "Bitdefender IPO 2023", "Bitdefender IPO filings"]:
-        assert stale not in roke_manuscript_text, (
+        assert stale not in manuscript_text, (
             f"Factual error '{stale}' leaked into manuscript"
         )
 
 
-def test_roke_manuscript_uses_TiVA_not_TiM(roke_manuscript_text):
+def test_manuscript_uses_TiVA_not_TiM(manuscript_text):
     """Database naming: 'TiVA' for value-added; 'TiM' only for employment."""
     # 'OECD TiM' should not refer to value-added (only to Trade in Employment)
     # Check that if TiM appears without context, it's not value-added
@@ -310,32 +310,32 @@ def test_roke_manuscript_uses_TiVA_not_TiM(roke_manuscript_text):
         "OECD TiM 2023 edition",  # was the old wrong reference
     ]
     for bad in bad_patterns:
-        assert bad not in roke_manuscript_text, f"Database misnaming: {bad}"
+        assert bad not in manuscript_text, f"Database misnaming: {bad}"
 
 
-def test_roke_manuscript_is_solo_author(roke_manuscript_text):
+def test_manuscript_is_solo_author(manuscript_text):
     """SSRN v2.0 revision is solo-authored by Virgil Tornoreanu.
     Mihai Chiș co-authorship will be added in a follow-up revision after audit."""
-    assert "Virgil Tornoreanu" in roke_manuscript_text
-    assert "Mihai Chiș" not in roke_manuscript_text
-    assert "mathematical audit" in roke_manuscript_text.lower()
+    assert "Virgil Tornoreanu" in manuscript_text
+    assert "Mihai Chiș" not in manuscript_text
+    assert "mathematical audit" in manuscript_text.lower()
 
 
-def test_roke_manuscript_cites_acemoglu_2025(roke_manuscript_text):
-    assert "Acemoglu" in roke_manuscript_text
-    assert "2025" in roke_manuscript_text
+def test_manuscript_cites_acemoglu_2025(manuscript_text):
+    assert "Acemoglu" in manuscript_text
+    assert "2025" in manuscript_text
     # Specific citation for Economic Policy
-    assert "Economic Policy" in roke_manuscript_text or "eiae042" in roke_manuscript_text
+    assert "Economic Policy" in manuscript_text or "eiae042" in manuscript_text
 
 
-def test_roke_manuscript_cites_bhaduri_marglin(roke_manuscript_text):
-    assert "Bhaduri" in roke_manuscript_text
-    assert "Marglin" in roke_manuscript_text
-    assert "1990" in roke_manuscript_text
+def test_manuscript_cites_bhaduri_marglin(manuscript_text):
+    assert "Bhaduri" in manuscript_text
+    assert "Marglin" in manuscript_text
+    assert "1990" in manuscript_text
 
 
-def test_roke_manuscript_cites_core_15_anchors(roke_manuscript_text):
-    """ROKE expects strong Post-Keynesian + HANK lit coverage."""
+def test_manuscript_cites_core_15_anchors(manuscript_text):
+    """Target journals expect strong Post-Keynesian + HANK lit coverage."""
     required_authors = [
         "Acemoglu", "Bhaduri", "Marglin", "Kaldor", "Kalecki",
         "Kaplan", "Violante", "Di Maggio", "Fagereng",
@@ -344,19 +344,19 @@ def test_roke_manuscript_cites_core_15_anchors(roke_manuscript_text):
         "Timmer", "Johnson", "Onaran", "Stockhammer",
         "Korinek", "Stiglitz", "Humlum", "Draghi",
     ]
-    missing = [a for a in required_authors if a not in roke_manuscript_text]
+    missing = [a for a in required_authors if a not in manuscript_text]
     assert not missing, f"Missing citations: {missing}"
 
 
-def test_roke_manuscript_states_romania_in_joint_contraction(roke_manuscript_text):
+def test_manuscript_states_romania_in_joint_contraction(manuscript_text):
     """Key cross-country result: Romania sits in Joint Contraction at baseline γ=1."""
-    assert "Joint Contraction" in roke_manuscript_text
-    assert "Romania" in roke_manuscript_text
+    assert "Joint Contraction" in manuscript_text
+    assert "Romania" in manuscript_text
 
 
-def test_roke_manuscript_mentions_cost_decomposition(roke_manuscript_text):
+def test_manuscript_mentions_cost_decomposition(manuscript_text):
     """Novel contribution: four-component ω_L + ω_K + m_M + m_D decomposition."""
-    text_lower = roke_manuscript_text.lower()
+    text_lower = manuscript_text.lower()
     assert ("four-component" in text_lower) or ("four-channel" in text_lower)
 
 
@@ -364,7 +364,7 @@ def test_roke_manuscript_mentions_cost_decomposition(roke_manuscript_text):
 # 8. Post-build compiled-PDF gold-file tests (MoE 006 Step 11)
 # ============================================================================
 
-ROKE_PDF = ROOT / "paper" / "roke-manuscript.pdf"
+MANUSCRIPT_PDF = ROOT / "paper" / "manuscript-v2.0.pdf"
 EXEC_PDF = ROOT / "paper" / "exec-brief.pdf"
 MIHAI_PDF = ROOT / "paper" / "mihai-proof-audit-packet.pdf"
 
@@ -383,9 +383,9 @@ def _pdf_text(path: Path) -> tuple[int, str, int]:
     return len(doc), txt, broken
 
 
-def test_roke_pdf_zero_broken_glyphs():
-    _, _, broken = _pdf_text(ROKE_PDF)
-    assert broken == 0, f"roke-manuscript.pdf has {broken} broken glyphs"
+def test_manuscript_pdf_zero_broken_glyphs():
+    _, _, broken = _pdf_text(MANUSCRIPT_PDF)
+    assert broken == 0, f"manuscript-v2.0.pdf has {broken} broken glyphs"
 
 
 def test_exec_brief_pdf_zero_broken_glyphs():
@@ -398,9 +398,9 @@ def test_mihai_packet_pdf_zero_broken_glyphs():
     assert broken == 0, f"mihai-proof-audit-packet.pdf has {broken} broken glyphs"
 
 
-def test_roke_pdf_no_hallucinated_citations():
+def test_manuscript_pdf_no_hallucinated_citations():
     """MoE 006 caught 'Masao Sugata' hallucination. Also catch generic TBD/[Economist]."""
-    _, txt, _ = _pdf_text(ROKE_PDF)
+    _, txt, _ = _pdf_text(MANUSCRIPT_PDF)
     forbidden = ["Masao Sugata", "MSS 2021", "[Economist UVT]", "Week 4", "TBD"]
     found = [f for f in forbidden if f in txt]
     assert not found, f"Hallucinated/placeholder strings in PDF: {found}"
@@ -433,15 +433,15 @@ def test_exec_brief_pdf_contains_canonical_baseline():
         assert val in txt, f"Missing canonical value {val} in exec-brief.pdf"
 
 
-def test_roke_pdf_reasonable_length():
-    """ROKE main body expected 12-30 pages (excluding appendices)."""
-    pages, _, _ = _pdf_text(ROKE_PDF)
-    assert 10 <= pages <= 40, f"ROKE manuscript page count out of range: {pages}"
+def test_manuscript_pdf_reasonable_length():
+    """Main body expected 12-30 pages (excluding appendices)."""
+    pages, _, _ = _pdf_text(MANUSCRIPT_PDF)
+    assert 10 <= pages <= 40, f"Manuscript page count out of range: {pages}"
 
 
-def test_roke_pdf_solo_author():
+def test_manuscript_pdf_solo_author():
     """SSRN v2.0 revision: Virgil solo author; Mihai added in follow-up revision."""
-    _, txt, _ = _pdf_text(ROKE_PDF)
+    _, txt, _ = _pdf_text(MANUSCRIPT_PDF)
     assert "Tornoreanu" in txt, "Virgil not in authors"
     assert "Mihai" not in txt, "Mihai should not appear in solo SSRN v2.0"
     assert "mathematical audit" in txt.lower(), "Pending-audit note missing"

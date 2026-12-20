@@ -25,7 +25,7 @@ python3 src/render_docs.py
 echo ""
 echo "=== Step 4/5: Compile PDFs ==="
 cd paper
-for md in exec-brief.md week2-build.md week4-build.md roke-manuscript.md roke-manuscript-v2.2.md mihai-proof-audit-packet.md ssrn-v2-cover.md ssrn-v2.2-cover.md ssrn-upload-guide-en.md; do
+for md in exec-brief.md manuscript-v2.0.md manuscript-v2.2.md ssrn-v2-cover.md ssrn-v2.2-cover.md ssrn-upload-guide-en.md; do
     if [[ -f "$md" ]]; then
         pdf="${md%.md}.pdf"
         echo "  Compiling $md → $pdf"
@@ -39,15 +39,15 @@ for md in exec-brief.md week2-build.md week4-build.md roke-manuscript.md roke-ma
     fi
 done
 # Merge SSRN v2.0 package (cover + manuscript) if both PDFs exist
-if command -v pdfunite >/dev/null 2>&1 && [[ -f ssrn-v2-cover.pdf && -f roke-manuscript.pdf ]]; then
+if command -v pdfunite >/dev/null 2>&1 && [[ -f ssrn-v2-cover.pdf && -f manuscript-v2.0.pdf ]]; then
     rm -f ssrn-v2.pdf
-    pdfunite ssrn-v2-cover.pdf roke-manuscript.pdf ssrn-v2.pdf
+    pdfunite ssrn-v2-cover.pdf manuscript-v2.0.pdf ssrn-v2.pdf
     echo "  Merged ssrn-v2.pdf (cover + manuscript)"
 fi
 # Merge SSRN v2.2 package (cover + v2.2 manuscript) if both PDFs exist
-if command -v pdfunite >/dev/null 2>&1 && [[ -f ssrn-v2.2-cover.pdf && -f roke-manuscript-v2.2.pdf ]]; then
+if command -v pdfunite >/dev/null 2>&1 && [[ -f ssrn-v2.2-cover.pdf && -f manuscript-v2.2.pdf ]]; then
     rm -f ssrn-v2.2.pdf
-    pdfunite ssrn-v2.2-cover.pdf roke-manuscript-v2.2.pdf ssrn-v2.2.pdf
+    pdfunite ssrn-v2.2-cover.pdf manuscript-v2.2.pdf ssrn-v2.2.pdf
     echo "  Merged ssrn-v2.2.pdf (cover + v2.2 manuscript)"
 fi
 cd ..
@@ -61,10 +61,8 @@ root = Path(__file__).resolve().parents[0] / "paper" if __name__ == "__main__" e
 # Resolve relative to script dir
 paper_dir = Path("paper")
 failed = []
-for pdf_name, max_pages in [("exec-brief.pdf", 8), ("week2-build.pdf", 20),
-                             ("week4-build.pdf", 20), ("roke-manuscript.pdf", 30),
-                             ("roke-manuscript-v2.2.pdf", 40),
-                             ("mihai-proof-audit-packet.pdf", 6),
+for pdf_name, max_pages in [("exec-brief.pdf", 8), ("manuscript-v2.0.pdf", 30),
+                             ("manuscript-v2.2.pdf", 40),
                              ("ssrn-v2-cover.pdf", 4),
                              ("ssrn-v2.pdf", 28),
                              ("ssrn-v2.2-cover.pdf", 4),

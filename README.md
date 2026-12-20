@@ -64,11 +64,10 @@ v2/
 │   └── plots_v3.py                       # (v2.2) 3 new figures (fig7 fit, fig8 paradox, fig9 Romania)
 ├── tests/                                # 307 pytest tests (273 v2.0 + 34 v2.2)
 ├── paper/
-│   ├── roke-manuscript.pdf               # ROKE v2.0 manuscript (18 pages, historical)
-│   ├── roke-manuscript-v2.2.md/.pdf      # v2.2 manuscript (33 pages) with §4.4 + Appendix C
+│   ├── manuscript-v2.0.pdf               # v2.0 manuscript (18 pages, historical)
+│   ├── manuscript-v2.2.md/.pdf           # v2.2 manuscript (33 pages) with §4.4 + Appendix C
 │   ├── manual-pedagogic-ro-v2.pdf        # Romanian pedagogical manual (36 pages, incl. Capitol 9)
 │   ├── exec-brief.pdf                    # Executive brief (6 pages)
-│   ├── mihai-proof-audit-packet.pdf      # Independent audit packet (5 pages)
 │   └── templates/                        # Jinja2 sources
 ├── figures/                              # 9 generated PNGs (6 v2.0 + 3 v2.2)
 ├── derivation.md                         # full mathematical derivation (v2.0)
@@ -93,11 +92,11 @@ The intellectual framework originates in the author's book *The Centaur Economy*
 - **Code** (`src/`, `tests/`, `scripts/`, `.github/`): [MIT License](LICENSE)
 - **Documents / compiled PDFs / `derivation.md` / `metrics.json`**: [CC BY-NC-ND 4.0](LICENSE-CONTENT.md)
 
-The split reflects the different roles: the code is tooling you can freely fork, adapt, and redistribute; the paper, manual, audit packet, and derived figures carry the author's scholarly voice and are distributed under Creative Commons Attribution–NonCommercial–NoDerivatives.
+The split reflects the different roles: the code is tooling you can freely fork, adapt, and redistribute; the paper, manual, and derived figures carry the author's scholarly voice and are distributed under Creative Commons Attribution–NonCommercial–NoDerivatives.
 
 ## Co-author note
 
-A mathematical audit of Propositions 1–4 is in progress with an independent external verifier from the Faculty of Informatics, West University of Timișoara (UVT). Co-authorship will be reflected in a follow-up SSRN revision prior to journal submission (target: *Review of Keynesian Economics*, February 2027).
+A mathematical audit of Propositions 1–4 is in progress with an independent external verifier. Co-authorship will be reflected in a follow-up SSRN revision.
 
 ## Companion materials
 
